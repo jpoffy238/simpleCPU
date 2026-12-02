@@ -60,7 +60,13 @@
 #define PAGE_RECORDS  ((PAGE_LINES * (MAX_COLS + 1)) / 128)
 
 #define CTRL_O 0x0F
-#define CTRL_S 0x13
+/* Not CTRL_S (0x13) - that's the universal XON/XOFF software-flow-control
+ * "pause output" code, which most serial terminals/line disciplines
+ * intercept before it ever reaches a program at all (confirmed on real
+ * hardware: pressing it freezes the whole session until Ctrl-Q, which
+ * isn't even bound to anything here). Ctrl-W matches nano's own
+ * "WriteOut" convention instead and isn't reserved by anything. */
+#define CTRL_W 0x17
 #define CTRL_X 0x18
 
 /* How much of the viewport the next draw needs to touch - set by
@@ -974,7 +980,7 @@ static void handle_key(unsigned char k, unsigned char *quit_flag) {
 		cmd_open();
 		return;
 	}
-	if (k == CTRL_S) {
+	if (k == CTRL_W) {
 		cmd_save();
 		return;
 	}
@@ -1034,7 +1040,7 @@ int main(void) {
 	bios_clrscr();
 	bios_set_x(0);
 	bios_gotoxy(TITLE_Y);
-	bios_putstr("^O Open  ^S Save  ^X Exit  PgUp/PgDn page");
+	bios_putstr("^O Open  ^W Save  ^X Exit  PgUp/PgDn page");
 
 	while (!quit_flag) {
 		old_top = view_top;
