@@ -26,17 +26,16 @@
  * normally on exit, same as hello.c - BDOS's warm boot (bdos_run_file(),
  * ccp.c) reloads CCP.COM fresh at that point.
  *
- * A file bigger than PAGE_LINES doesn't fit in RAM whole, so it's split
- * into fixed-size pages, only one of which (the current one) is ever in
- * memory at a time - the rest live in their own small swap files
- * (EDITPxx.$$$, a raw binary dump of the in-memory buffer, not text) on
- * the current drive, paged in/out with PageUp/PageDown. BDOS has no
- * in-place record overwrite (bdos_write_record() only ever appends - see
- * bdos.c), so a page already on disk can only be replaced by deleting and
- * recreating its own small file whole, never by seeking into the middle of
- * one big swap file - see swap_page_out()/swap_page_in(). A file that fits
- * in one page (the common case) never touches any of this machinery at
- * all - total_pages just stays 1.
+ * A file bigger than LOAD_LINES doesn't fit in RAM whole, so it's split
+ * into pages, only one of which is in memory at a time - the rest live in
+ * their own swap files on the current drive (a raw dump of the in-memory
+ * lines, not text, and only as many records as the page has lines). They are
+ * named after the file being edited, NAME.$MO: '$' marks a temporary, M is
+ * the page's place in the loaded file and O counts the pages that have split
+ * off it (each 0-9 or A-Z). A page that fills up splits in two, so an insert
+ * never touches any other page's file. PgUp/PgDn move a screen at a time,
+ * swapping pages as needed. A file that fits in one page never touches any
+ * of this.
  */
 #include "bios.h"
 #include "bdos.h"
@@ -47,17 +46,17 @@
 #define STATUS_Y 23
 
 #define PAGE_LINES 200		/* lines held in RAM at once - one "page" */
+/* load_file() fills each page only this far, leaving room to insert lines
+ * without the overflow rippling through every later page's swap file. */
+#define LOAD_LINES 150
 #define MAX_COLS   79		/* one full screen row per logical line */
 #define NAME_LEN   13		/* 8.3 name + '.' + null, one byte to spare */
 
-/* Total capacity: MAX_PAGES * PAGE_LINES = 4000 lines. PAGE_LINES *
- * (MAX_COLS + 1) must divide evenly by 128 (swap_page_out()/swap_page_in()
- * move a page as whole 128-byte records, with no partial-record handling
- * of their own - unlike the real destination file, every page's size is
- * fixed and under this editor's own control, so there's no reason to
- * tolerate a remainder) - 200 * 80 / 128 = 125 exactly. */
-#define MAX_PAGES     20
-#define PAGE_RECORDS  ((PAGE_LINES * (MAX_COLS + 1)) / 128)
+/* The disk and its 64-entry directory run out well before MAX_PAGES does:
+ * a full page is 16KB, one directory entry. */
+#define MAX_PAGES     36	/* one base-36 digit of main page number */
+#define MAX_OVERFLOW  36	/* and one of overflow number */
+#define SPLIT_LINES   (PAGE_LINES / 2)	/* a full page splits in half */
 
 #define CTRL_O 0x0F
 /* Not CTRL_S (0x13) - that's the universal XON/XOFF software-flow-control
@@ -89,6 +88,9 @@ static unsigned char view_top = 0;
 
 static char cur_name[NAME_LEN];
 static unsigned char has_name = 0;
+/* Set when the open file didn't load completely: saving would replace the
+ * original with only the part that did. */
+static unsigned char truncated = 0;
 
 /* Which page is currently in lines[], and how many pages the open file
  * has in total - 1/0 whenever only one page exists (nothing has ever been
@@ -107,6 +109,11 @@ static unsigned char total_pages = 1;
  * consulted by page_up()/page_down()/save_file() to restore line_count
  * correctly after a swap_page_in(). */
 static unsigned char page_line_count[MAX_PAGES];
+
+/* Pages are kept in file order; these give each one's swap file name. */
+static unsigned char page_main[MAX_PAGES];
+static unsigned char page_ovf[MAX_PAGES];
+static char swap_base[9] = "EDIT";	/* the name part of the file being edited */
 
 /* Set by edits, cleared when lines[] and the page's swap file match - so
  * paging through a file doesn't rewrite pages that haven't changed. */
@@ -165,35 +172,50 @@ static void copy_name(char *dest, const char *src) {
  * actually open, since a page's position in the swap scheme, not its
  * content, is all that ever needs addressing. out must have room for 12
  * bytes (11 characters + the null). */
-static void swap_page_name(unsigned char page, char *out) {
-	out[0] = 'E';
-	out[1] = 'D';
-	out[2] = 'I';
-	out[3] = 'T';
-	out[4] = 'P';
-	out[5] = '0' + (page / 10);
-	out[6] = '0' + (page % 10);
-	out[7] = '.';
-	out[8] = '$';
-	out[9] = '$';
-	out[10] = '$';
-	out[11] = '\0';
+static char base36(unsigned char n) {
+	return n < 10 ? '0' + n : 'A' + (n - 10);
 }
 
-/* Writes the in-memory page buffer to its own swap file (EDITPxx.$$$) as
- * PAGE_RECORDS whole 128-byte records - a raw dump of lines[][]'s own
- * memory layout, not text, so swap_page_in() can read it straight back
- * into the same shape with no re-parsing. Deletes any previous version of
- * that page's file first (same delete-then-create idiom save_file() uses
- * for the real destination file) - recreating the file whole is the only
- * way to replace a page already on disk, since BDOS's own
- * bdos_write_record() only ever appends (see this file's own top comment).
- * Returns 0 if the create or any write failed (directory or disk full),
- * 1 on success. */
-static unsigned char swap_page_out(unsigned char page) {
-	char name[12];
-	unsigned char *buf = (unsigned char *) lines;
-	unsigned int i;
+static unsigned char is_base36(unsigned char c) {
+	return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z');
+}
+
+static void swap_page_name(unsigned char page, char *out) {
+	unsigned char i;
+
+	for (i = 0; swap_base[i] != '\0'; i++) {
+		out[i] = swap_base[i];
+	}
+	out[i++] = '.';
+	out[i++] = '$';
+	out[i++] = base36(page_main[page]);
+	out[i++] = base36(page_ovf[page]);
+	out[i] = '\0';
+}
+
+/* The swap files take the edited file's name, up to its '.'. */
+static void set_swap_base(const char *name) {
+	unsigned char i;
+
+	for (i = 0; i < 8 && name[i] != '\0' && name[i] != '.'; i++) {
+		swap_base[i] = name[i];
+	}
+	swap_base[i] = '\0';
+}
+
+/* Records needed to hold a page of that many lines. */
+static unsigned char page_records(unsigned char count) {
+	return (unsigned char) (((unsigned int) count * (MAX_COLS + 1) + 127) / 128);
+}
+
+/* Writes page's swap file from the buffer, starting at buffer line
+ * first_line. page_line_count[page] says how many lines it holds. Any
+ * previous file is deleted first, since bdos_write_record() only appends.
+ * Returns 0 if the create or a write failed (directory or disk full). */
+static unsigned char write_page(unsigned char page, unsigned char first_line) {
+	char name[14];
+	unsigned char *buf = (unsigned char *) lines[first_line];
+	unsigned char i, records;
 
 	swap_page_name(page, name);
 	bios_set_buffer(name);
@@ -202,32 +224,38 @@ static unsigned char swap_page_out(unsigned char page) {
 	if (!bdos_create_file()) {
 		return 0;
 	}
-	for (i = 0; i < PAGE_RECORDS; i++) {
+	records = page_records(page_line_count[page]);
+	for (i = 0; i < records; i++) {
 		bios_set_buffer(buf + (unsigned int) i * 128);
 		if (!bdos_write_record()) {
 			return 0;
 		}
 	}
+	return 1;
+}
+
+static unsigned char swap_page_out(unsigned char page) {
+	if (!write_page(page, 0)) {
+		return 0;
+	}
 	page_modified = 0;
 	return 1;
 }
 
-/* Reads page's own swap file straight back into the in-memory buffer,
- * record for record - the exact reverse of swap_page_out(). Returns 0 if
- * the page's file isn't there at all (nothing should ever call this for a
- * page swap_page_out() hasn't already written, but failing closed rather
- * than reading uninitialized/stale memory content is cheap insurance). */
+/* Reads page's swap file back into the buffer - the reverse of
+ * swap_page_out(). Returns 0 if the file isn't there or is short. */
 static unsigned char swap_page_in(unsigned char page) {
-	char name[12];
+	char name[14];
 	unsigned char *buf = (unsigned char *) lines;
-	unsigned int i;
+	unsigned char i, records;
 
 	swap_page_name(page, name);
 	bios_set_buffer(name);
 	if (!bdos_find_file()) {
 		return 0;
 	}
-	for (i = 0; i < PAGE_RECORDS; i++) {
+	records = page_records(page_line_count[page]);
+	for (i = 0; i < records; i++) {
 		bios_set_buffer(buf + (unsigned int) i * 128);
 		if (!bdos_read_record()) {
 			return 0;
@@ -237,19 +265,46 @@ static unsigned char swap_page_in(unsigned char page) {
 	return 1;
 }
 
-/* Deletes every possible swap-page file, whether or not it actually exists
- * (bdos_delete_file() returning 0 for "wasn't there" is simply ignored) -
- * called once at startup to clear out anything a previous, uncleanly-ended
- * session left behind, since swap files otherwise only ever get deleted
- * (then immediately recreated) by swap_page_out() itself. */
+/* Deletes every swap file on the drive: any NAME.$MO, so also those left by
+ * a session that didn't exit cleanly, whatever it was editing (and the
+ * EDITPnn.$$$ files of earlier versions). The listing is restarted after
+ * each delete because both use BDOS's one sector buffer. */
 static void cleanup_swap_files(void) {
-	unsigned char page;
-	char name[12];
+	unsigned char entry[32];
+	char name[13];
+	unsigned char i, n;
 
-	for (page = 0; page < MAX_PAGES; page++) {
-		swap_page_name(page, name);
+	for (;;) {
+		bdos_rewind_dir();
+		for (;;) {
+			bios_set_buffer(entry);
+			if (!bdos_next_entry()) {
+				return;
+			}
+			if (entry[9] != '$') {
+				continue;
+			}
+			if (is_base36(entry[10]) && is_base36(entry[11])) {
+				break;
+			}
+			if (entry[10] == '$' && entry[11] == '$' && entry[1] == 'E' && entry[2] == 'D' &&
+					entry[3] == 'I' && entry[4] == 'T' && entry[5] == 'P') {
+				break;
+			}
+		}
+		n = 0;
+		for (i = 1; i <= 8 && entry[i] != ' '; i++) {
+			name[n++] = entry[i];
+		}
+		name[n++] = '.';
+		for (i = 9; i <= 11; i++) {
+			name[n++] = entry[i];
+		}
+		name[n] = '\0';
 		bios_set_buffer(name);
-		bdos_delete_file();
+		if (!bdos_delete_file()) {
+			return;
+		}
 	}
 }
 
@@ -546,12 +601,9 @@ static unsigned char backspace_char(void) {
 	return 0;
 }
 
-/* Shared tail of split_line() below: shifts lines[cur_line+1..line_count-1]
+/* split_line()'s work within the page: shifts lines[cur_line+1..line_count-1]
  * down by one, splits cur_line's content at cur_col into the freed slot,
- * and advances cur_line/cur_col onto it. Callers growing past PAGE_LINES
- * already decremented line_count first, so the shift's upper bound (and so
- * the highest index it ever writes) is still within lines[][]'s real
- * bounds. */
+ * and advances cur_line/cur_col onto it. The page must have room. */
 static void insert_split_line(unsigned char len) {
 	unsigned char i;
 
@@ -567,147 +619,80 @@ static void insert_split_line(unsigned char len) {
 	cur_col = 0;
 }
 
-/* Enter key. The common room-available case is the plain insert_split_line()
- * call in the final else below - everything above it only runs once the
- * current page is already full (PAGE_LINES lines). Refuses only when truly
- * out of room everywhere: at the page ceiling (MAX_PAGES) AND the file's
- * actual last page is also completely full - every other full page has
- * somewhere to send its own overflow, even if that somewhere is several
- * pages further on.
- *
- * Splits into two distinct cases depending on whether cur_line is the
- * current page's own last line (PAGE_LINES - 1) or not:
- *   - Not the last line: there's a real tail below cur_line, and a normal
- *     insert would push the page's actual last line out past PAGE_LINES -
- *     save that line first, then insert one line short of full so
- *     insert_split_line()'s freed slot exactly refills. The cursor stays
- *     on the current page.
- *   - The last line itself: there's no tail to push out, so the split's
- *     own second half (everything from cur_col onward) IS what overflows -
- *     this page's last line just truncates in place (there's no
- *     [PAGE_LINES] slot it could insert into), and the cursor moves onto
- *     the very next page, matching where a real editor would land after
- *     splitting the very end of a buffer.
- *
- * Either way, whatever overflows becomes the carry this function ripples
- * forward: it always becomes the very next page's own new first line,
- * shifting that page's existing content down by one - and if THAT page is
- * also completely full (true of every page but the last, by load_file()'s
- * own invariant), its own last line becomes the new carry for the page
- * after it, and so on, until some page actually has room, or the chain
- * runs off the end and gets a brand new page of its own. Only the FIRST
- * page the carry touches (current_page + 1) is where the user's own new
- * content actually lands - every page beyond that just reshuffles other,
- * pre-existing lines, which is why the cursor only ever needs to consider
- * current_page + 1, never how far the cascade went past it. */
-static void split_line(void) {
-	unsigned char len = line_len(cur_line);
+/* Removes the page table slot opened by split_page() when its write fails. */
+static void close_page_slot(unsigned char page) {
 	unsigned char i;
-	unsigned char carry[MAX_COLS + 1];
-	unsigned char next_carry[MAX_COLS + 1];
-	unsigned char growing = 0;
-	unsigned char move_to_next_page = 0;
-	unsigned char target;
 
-	if (line_count >= PAGE_LINES) {
-		if (total_pages >= MAX_PAGES && page_line_count[total_pages - 1] >= PAGE_LINES) {
-			return;
-		}
-		growing = 1;
+	for (i = page; i + 1 <= total_pages; i++) {
+		page_line_count[i] = page_line_count[i + 1];
+		page_main[i] = page_main[i + 1];
+		page_ovf[i] = page_ovf[i + 1];
+	}
+}
 
-		if (cur_line == PAGE_LINES - 1) {
-			i = cur_col;
-			do {
-				carry[i - cur_col] = lines[cur_line][i];
-			} while (lines[cur_line][i++] != '\0');
-			lines[cur_line][cur_col] = '\0';
-			move_to_next_page = 1;
-		} else {
-			i = 0;
-			do {
-				carry[i] = lines[PAGE_LINES - 1][i];
-			} while (carry[i++] != '\0');
-			line_count--;
-			insert_split_line(len);
+/* The page in memory is full: splits it in half, the second half becoming a
+ * new overflow page right after it, and leaves whichever half holds the
+ * cursor in memory. The other half is written out first, so if that fails
+ * nothing has changed. Returns 0 if there is no room for another page. */
+static unsigned char split_page(void) {
+	unsigned char fresh = current_page + 1;
+	unsigned char i, ovf;
+
+	ovf = 0;
+	for (i = 0; i < total_pages; i++) {
+		if (page_main[i] == page_main[current_page] && page_ovf[i] >= ovf) {
+			ovf = page_ovf[i] + 1;
 		}
-	} else {
-		insert_split_line(len);
+	}
+	if (total_pages >= MAX_PAGES || ovf >= MAX_OVERFLOW) {
+		status_msg("No room for another page");
+		return 0;
 	}
 
-	if (!growing) {
+	for (i = total_pages; i > fresh; i--) {
+		page_line_count[i] = page_line_count[i - 1];
+		page_main[i] = page_main[i - 1];
+		page_ovf[i] = page_ovf[i - 1];
+	}
+	page_main[fresh] = page_main[current_page];
+	page_ovf[fresh] = ovf;
+	page_line_count[fresh] = PAGE_LINES - SPLIT_LINES;
+	page_line_count[current_page] = SPLIT_LINES;
+
+	if (cur_line < SPLIT_LINES) {
+		if (!write_page(fresh, SPLIT_LINES)) {
+			page_line_count[current_page] = PAGE_LINES;
+			close_page_slot(fresh);
+			status_msg("Disk full");
+			return 0;
+		}
+		line_count = SPLIT_LINES;
+	} else {
+		if (!swap_page_out(current_page)) {
+			page_line_count[current_page] = PAGE_LINES;
+			close_page_slot(fresh);
+			status_msg("Disk full");
+			return 0;
+		}
+		for (i = SPLIT_LINES; i < PAGE_LINES; i++) {
+			copy_line(i - SPLIT_LINES, i);
+		}
+		current_page = fresh;
+		line_count = PAGE_LINES - SPLIT_LINES;
+		cur_line -= SPLIT_LINES;
+		view_top = view_top > SPLIT_LINES ? view_top - SPLIT_LINES : 0;
+	}
+	total_pages++;
+	page_modified = 1;
+	return 1;
+}
+
+/* Enter key. */
+static void split_line(void) {
+	if (line_count >= PAGE_LINES && !split_page()) {
 		return;
 	}
-
-	/* line_count is back at PAGE_LINES (still full) either way - flush this
-	 * page, then ripple carry forward through every subsequent full page
-	 * until it lands somewhere with room. */
-	page_line_count[current_page] = line_count;
-	swap_page_out(current_page);
-
-	target = current_page;
-	for (;;) {
-		target++;
-		if (target >= total_pages) {
-			/* Ran off the end - carry becomes a brand new page. */
-			for (i = 0; i < PAGE_LINES; i++) {
-				lines[i][0] = '\0';
-			}
-			i = 0;
-			do {
-				lines[0][i] = carry[i];
-			} while (carry[i++] != '\0');
-			page_line_count[target] = 1;
-			swap_page_out(target);
-			total_pages++;
-			break;
-		}
-
-		swap_page_in(target);
-		if (page_line_count[target] < PAGE_LINES) {
-			/* Room here - carry becomes this page's new first line. */
-			for (i = page_line_count[target]; i > 0; i--) {
-				copy_line(i, i - 1);
-			}
-			i = 0;
-			do {
-				lines[0][i] = carry[i];
-			} while (carry[i++] != '\0');
-			page_line_count[target]++;
-			swap_page_out(target);
-			break;
-		}
-
-		/* Full too - its own last line becomes the next carry, and the
-		 * current carry takes its place at the front. */
-		i = 0;
-		do {
-			next_carry[i] = lines[PAGE_LINES - 1][i];
-		} while (next_carry[i++] != '\0');
-		for (i = PAGE_LINES - 1; i > 0; i--) {
-			copy_line(i, i - 1);
-		}
-		i = 0;
-		do {
-			lines[0][i] = carry[i];
-		} while (carry[i++] != '\0');
-		swap_page_out(target);
-		i = 0;
-		do {
-			carry[i] = next_carry[i];
-		} while (next_carry[i++] != '\0');
-	}
-
-	if (move_to_next_page) {
-		current_page++;
-		swap_page_in(current_page);
-		line_count = page_line_count[current_page];
-		cur_line = 0;
-		cur_col = 0;
-		view_top = 0;
-	} else {
-		swap_page_in(current_page);
-		line_count = page_line_count[current_page];
-	}
+	insert_split_line(line_len(cur_line));
 }
 
 /* Prompt at the status line, same shape as the original's prompt_input() -
@@ -773,7 +758,7 @@ static unsigned char prompt_input(const char *prompt, char *out, unsigned char o
  * logical line rather than having its tail silently dropped - there's no
  * soft-wrap rendering here (see this file's own top comment), so wrapping
  * is the only way to keep every byte without losing data. Once a page
- * fills up (PAGE_LINES lines), it's flushed to its own swap file
+ * fills up (LOAD_LINES lines), it's flushed to its own swap file
  * (swap_page_out()) and a fresh page starts collecting the rest, up to
  * MAX_PAGES - beyond that, the rest of the file is dropped (reported back
  * to the caller as a "truncated" result) rather than growing without
@@ -785,7 +770,7 @@ static unsigned char prompt_input(const char *prompt, char *out, unsigned char o
  * reached, or a mid-load swap_page_out() itself failed - disk/directory
  * full).
  *
- * A file whose content ends exactly on a PAGE_LINES boundary (the common
+ * A file whose content ends exactly on a LOAD_LINES boundary (the common
  * case of a standard single trailing newline landing there) doesn't get a
  * spurious trailing page for the phantom empty line that would otherwise
  * leave behind - see the l==0/col==0 check below. The exception is when
@@ -803,6 +788,11 @@ static unsigned char load_file(void) {
 	cur_line = 0;
 	cur_col = 0;
 	view_top = 0;
+
+	for (l = 0; l < MAX_PAGES; l++) {
+		page_main[l] = l;
+		page_ovf[l] = 0;
+	}
 
 	l = 0;
 	col = 0;
@@ -826,9 +816,9 @@ static unsigned char load_file(void) {
 				last_len = col;
 				l++;
 				col = 0;
-				if (l >= PAGE_LINES) {
+				if (l >= LOAD_LINES) {
+					page_line_count[pages_used] = LOAD_LINES;
 					if (pages_used + 1 < MAX_PAGES && swap_page_out(pages_used)) {
-						page_line_count[pages_used] = PAGE_LINES;
 						pages_used++;
 						for (l = 0; l < PAGE_LINES; l++) {
 							lines[l][0] = '\0';
@@ -854,18 +844,18 @@ static unsigned char load_file(void) {
 		 * after it). There's no real trailing page here: undo the flush
 		 * loop's own pages_used++ for it rather than counting a page that
 		 * only ever held a phantom empty line - page_line_count[pages_used]
-		 * (after the decrement) is already correctly PAGE_LINES, set by
+		 * (after the decrement) is already correctly LOAD_LINES, set by
 		 * that same flush. lines[][] itself, though, is still the blanked
 		 * buffer the flush reset it to - reload the real page's content
 		 * the flush already wrote out, or the buffer would read back as
-		 * all-empty despite line_count correctly saying PAGE_LINES. */
+		 * all-empty despite line_count correctly saying LOAD_LINES. */
 		pages_used--;
 		swap_page_in(pages_used);
 	} else {
 		lines[l][col] = '\0';
 		page_line_count[pages_used] = l + 1;
-		if (pages_used > 0) {
-			swap_page_out(pages_used);
+		if (pages_used > 0 && !swap_page_out(pages_used)) {
+			done = 1;	/* the last page is lost too */
 		}
 	}
 	total_pages = pages_used + 1;
@@ -893,7 +883,12 @@ static void cmd_open(void) {
 		status_msg("Not found");
 		return;
 	}
+	cleanup_swap_files();	/* the previous file's */
+	set_swap_base(name);
+	bios_set_buffer(name);
+	bdos_find_file();
 	ok = load_file();
+	truncated = !ok;
 	copy_name(cur_name, name);
 	has_name = 1;
 	status_msg(ok ? "Loaded" : "Truncated - file too large");
@@ -955,63 +950,17 @@ static void page_up(void) {
 	dirty = DIRTY_FULL;
 }
 
-/* Writes every line of every page back out as 128-byte BDOS records,
- * CR-terminated per line (matching load_file()'s own split-on-line-break
- * convention - always bare CR here, matching real CP/M text files
- * regardless of whatever the source file originally used) - deletes any
- * existing file under the same name first (bdos_create_file() alone fails
- * if the name already exists; ignoring delete's result is fine, since 0
- * just means there was nothing to delete yet).
- *
- * For the common total_pages == 1 case, this never touches the swap-file
- * machinery at all - same zero-extra-disk-I/O property load_file() keeps
- * for a file that fits in one page. Otherwise: flushes the current page
- * first (its latest edits only exist in RAM until a page turn or this
- * flush writes them to its own swap slot), then walks every page in order
- * via swap_page_in(), restoring whichever page the user was actually
- * looking at back into memory before returning - Save should never
- * silently leave the view on a different page than where it found it. */
-static void save_file(void) {
+/* Writes the whole buffer, every page in order, into the file just created:
+ * CR-terminated lines in 128-byte records. Leaves whichever page it read last
+ * in memory. Returns 0 if a write or a page read failed. */
+static unsigned char write_content(void) {
 	unsigned char record[128];
-	unsigned char l, i, col, len, p, orig_page;
-	unsigned char paging = (total_pages > 1);
-
-	orig_page = current_page;
-	/* line_count is the only authoritative count for whichever page is
-	 * actually in memory right now - page_line_count[orig_page] is either
-	 * stale (edits since the last load/page-turn changed line_count but
-	 * not this array) or, for a buffer that was typed from scratch and
-	 * never ran through load_file() at all, still its static-zero default.
-	 * Either way, the per-page loop below needs the real figure before it
-	 * reads page_line_count[orig_page] back out of this same array. */
-	page_line_count[orig_page] = line_count;
-	/* Must happen before bdos_create_file() below, never after: both it
-	 * and bdos_create_file() share one global "currently being written"
-	 * FCB (write_entry - see bdos.c), so calling bdos_create_file() again
-	 * for a swap file after cur_name's own create would silently redirect
-	 * every content write below into that swap file's entry instead of
-	 * cur_name's. Nothing from here through the end of this function
-	 * calls bdos_create_file() again - swap_page_in() (used throughout the
-	 * loop below) only ever finds/reads, a separate FCB bdos.c keeps
-	 * entirely apart from write_entry for exactly this reason. */
-	if (paging) {
-		if (page_modified) {
-			swap_page_out(orig_page);
-		}
-	}
-
-	bios_set_buffer(cur_name);
-	bdos_delete_file();
-	bios_set_buffer(cur_name);
-	if (!bdos_create_file()) {
-		status_msg("Cannot create");
-		return;
-	}
+	unsigned char l, i, col, len, p;
 
 	col = 0;
 	for (p = 0; p < total_pages; p++) {
-		if (paging) {
-			swap_page_in(p);
+		if (total_pages > 1 && !swap_page_in(p)) {
+			return 0;
 		}
 		for (l = 0; l < page_line_count[p]; l++) {
 			len = line_len(l);
@@ -1020,11 +969,7 @@ static void save_file(void) {
 				if (col == 128) {
 					bios_set_buffer(record);
 					if (!bdos_write_record()) {
-						status_msg("Disk full");
-						if (paging) {
-							swap_page_in(orig_page);
-						}
-						return;
+						return 0;
 					}
 					col = 0;
 				}
@@ -1039,11 +984,7 @@ static void save_file(void) {
 			if (col == 128) {
 				bios_set_buffer(record);
 				if (!bdos_write_record()) {
-					status_msg("Disk full");
-					if (paging) {
-						swap_page_in(orig_page);
-					}
-					return;
+					return 0;
 				}
 				col = 0;
 			}
@@ -1055,16 +996,89 @@ static void save_file(void) {
 		}
 		bios_set_buffer(record);
 		if (!bdos_write_record()) {
-			status_msg("Disk full");
-			if (paging) {
-				swap_page_in(orig_page);
-			}
-			return;
+			return 0;
 		}
 	}
-	if (paging) {
+	return 1;
+}
+
+/* The name the new copy is written under: NAME.$$$, which cleanup_swap_files()
+ * leaves alone. (If that is the very file being edited, NAME.$$T.) */
+static void temp_save_name(char *out) {
+	unsigned char i, n;
+
+	for (i = 0; i < 8 && cur_name[i] != '\0' && cur_name[i] != '.'; i++) {
+		out[i] = cur_name[i];
+	}
+	n = i;
+	out[n++] = '.';
+	out[n++] = '$';
+	out[n++] = '$';
+	out[n++] = '$';
+	out[n] = '\0';
+	while (cur_name[i] != '\0' && cur_name[i] != '.') {
+		i++;
+	}
+	if (cur_name[i] == '.' && cur_name[i + 1] == '$' && cur_name[i + 2] == '$' && cur_name[i + 3] == '$') {
+		out[n - 1] = 'T';
+	}
+}
+
+/* Saves without ever being left with no good copy: writes the new content to
+ * a temporary file, and only when that has fully succeeded deletes the old
+ * file and renames the new one over it. So the disk needs room for both. A
+ * reset between those two steps leaves the complete text in NAME.$$$.
+ *
+ * The page in memory is stored first, then every page is read back in turn,
+ * and the one the user was on is restored. */
+static void save_file(void) {
+	char names[2 * NAME_LEN + 2];	/* "NEW\0OLD\0", as BDOS rename wants */
+	char temp[NAME_LEN];
+	unsigned char orig_page = current_page;
+	unsigned char i, n, ok;
+
+	/* line_count is the authoritative count for the page in memory. */
+	page_line_count[orig_page] = line_count;
+	if (total_pages > 1 && page_modified && !swap_page_out(orig_page)) {
+		status_msg("Disk full - not saved");
+		return;
+	}
+
+	temp_save_name(temp);
+	bios_set_buffer(temp);
+	bdos_delete_file();	/* left by an earlier failed save */
+	bios_set_buffer(temp);
+	if (!bdos_create_file()) {
+		status_msg("Cannot create - not saved");
+		return;
+	}
+	ok = write_content();
+	if (total_pages > 1) {
 		swap_page_in(orig_page);
 		line_count = page_line_count[orig_page];
+	}
+	if (!ok) {
+		bios_set_buffer(temp);
+		bdos_delete_file();
+		status_msg("Disk full - original kept");
+		return;
+	}
+
+	bios_set_buffer(cur_name);
+	bdos_delete_file();
+	n = 0;
+	for (i = 0; cur_name[i] != '\0'; i++) {
+		names[n++] = cur_name[i];
+	}
+	names[n++] = '\0';
+	for (i = 0; temp[i] != '\0'; i++) {
+		names[n++] = temp[i];
+	}
+	names[n] = '\0';
+	bios_set_buffer(names);
+	if (!bdos_rename_file()) {
+		status_msg("Rename failed - text is in the .$$$ file");
+		return;
 	}
 	status_msg("Saved");
 }
@@ -1072,6 +1086,10 @@ static void save_file(void) {
 static void cmd_save(void) {
 	char name[NAME_LEN];
 
+	if (truncated) {
+		status_msg("Not saved: file is only partly loaded");
+		return;
+	}
 	if (!has_name) {
 		if (!prompt_input("Save as: ", name, NAME_LEN)) {
 			status_msg("");
@@ -1123,7 +1141,7 @@ static void handle_key(unsigned char k, unsigned char *quit_flag) {
 		return;
 	}
 	if (k == '\r' || k == '\n') {
-		page_modified = 1;	/* split_line() may clear it again by saving */
+		page_modified = 1;
 		split_line();
 		dirty = DIRTY_FULL;
 		return;
@@ -1197,6 +1215,7 @@ int main(void) {
 		handle_key(k, &quit_flag);
 	}
 
+	cleanup_swap_files();
 	bios_clrscr();
 	return 0;
 }
