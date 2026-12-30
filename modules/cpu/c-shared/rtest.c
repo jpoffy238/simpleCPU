@@ -121,8 +121,81 @@ static const char *run_blocks(void) {
 	return 0;
 }
 
+/* Several files at once: a data file of 512-byte blocks and an index of
+ * 128-byte ones, used alternately, while the single-file handle from
+ * run_blocks() stays open on RTEST.DAT. */
+static const char data_name[] = "RTEST.DB";
+static const char index_name[] = "RTEST.IDX";
+static BlkFile data_file, index_file, extra_file;
+
+static unsigned char make(const char *file_name) {
+	bios_set_buffer((void *) file_name);
+	bdos_delete_file();
+	bios_set_buffer((void *) file_name);
+	return bdos_create_file();
+}
+
+static const char *run_files(void) {
+	unsigned char i;
+	unsigned char first_version = block_version[0];	/* of RTEST.DAT */
+
+	bios_putstr("two files\n");
+	if (!make(data_name) || !make(index_name)) {
+		return "cannot create the files";
+	}
+	if (!file_open(&data_file, data_name, BLOCK_RECORDS) || !file_open(&index_file, index_name, 1)) {
+		return "cannot open two files";
+	}
+	if (file_open(&extra_file, "rtest.db", 1) || file_open(&extra_file, name, 1)) {
+		return "opened a file twice";
+	}
+	for (i = 0; i < BLOCKS; i++) {
+		block_version[i] = 2;
+		fill_block(i);
+		if (!file_write(&data_file, i, block)) {
+			return "data write failed";
+		}
+		version[i] = 9;
+		fill(i);
+		if (!file_write(&index_file, i, record)) {
+			return "index write failed";
+		}
+	}
+	for (i = 0; i < BLOCKS; i++) {
+		version[i] = 9;
+		if (!file_read(&index_file, BLOCKS - 1 - i, record) || !matches(BLOCKS - 1 - i)) {
+			return "wrong index data";
+		}
+		if (!file_read(&data_file, i, block)) {
+			return "data read failed";
+		}
+		if (block[0] != (unsigned char) (i * 3 + 2 * 41)) {
+			return "wrong data block";
+		}
+	}
+	block_version[0] = first_version;
+	if (!read_block_matches(0)) {
+		return "the first file was disturbed";
+	}
+	file_close(&data_file);
+	if (file_read(&data_file, 0, block)) {
+		return "read through a closed handle";
+	}
+	if (!file_open(&extra_file, data_name, BLOCK_RECORDS)) {
+		return "cannot reopen a closed file";
+	}
+	file_close(&extra_file);
+	file_close(&index_file);
+	bios_set_buffer((void *) data_name);
+	bdos_delete_file();
+	bios_set_buffer((void *) index_name);
+	bdos_delete_file();
+	return 0;
+}
+
 static const char *run(void) {
 	unsigned char i, n;
+	const char *error;
 
 	bios_set_buffer((void *) name);
 	bdos_delete_file();
@@ -178,7 +251,8 @@ static const char *run(void) {
 	if (!bdos_seek(RECORDS) || bdos_seek(RECORDS + 1)) {
 		return "end of file is in the wrong place";
 	}
-	return run_blocks();
+	error = run_blocks();
+	return error ? error : run_files();
 }
 
 int main(void) {

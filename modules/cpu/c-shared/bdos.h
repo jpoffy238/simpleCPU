@@ -88,6 +88,13 @@ unsigned int bdos_free_blocks(void);
 unsigned char bdos_seek(unsigned int record);
 unsigned char bdos_update_record(void);
 
+/* Copy the open file's state out to, or back from, a BDOS_STATE_SIZE buffer
+ * given with bios_set_buffer(). Programs normally use blockio.h instead. The
+ * first 11 bytes are the file's name as the directory stores it. 6502 only. */
+#define BDOS_STATE_SIZE 40	/* 38 used on the 6502 */
+void bdos_save_file(void);
+void bdos_load_file(void);
+
 /* The disk's total allocation block count - a compile-time constant for the
  * one disk geometry this project supports (IBM3740), so it costs nothing to
  * expose directly rather than through a jump-table call. Must stay in sync

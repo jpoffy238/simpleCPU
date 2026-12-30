@@ -23,11 +23,14 @@ BDOS_RUN_FILE     = $A01B
 BDOS_FREE_BLOCKS  = $A01E
 BDOS_SEEK          = $A021
 BDOS_UPDATE_RECORD = $A024
+BDOS_SAVE_FILE     = $A027
+BDOS_LOAD_FILE     = $A02A
 
 .export _bdos_rewind_dir, _bdos_next_entry, _bdos_find_file, _bdos_read_record
 .export _bdos_delete_file, _bdos_create_file, _bdos_write_record
 .export _bdos_entry_size, _bdos_rename_file, _bdos_run_file
 .export _bdos_free_blocks, _bdos_seek, _bdos_update_record
+.export _bdos_save_file, _bdos_load_file
 
 .segment "CODE"
 
@@ -84,3 +87,10 @@ _bdos_seek:
 ; unsigned char bdos_update_record(void) - return value comes back in A
 _bdos_update_record:
 	jmp BDOS_UPDATE_RECORD
+
+; void bdos_save_file(void) / void bdos_load_file(void)
+_bdos_save_file:
+	jmp BDOS_SAVE_FILE
+
+_bdos_load_file:
+	jmp BDOS_LOAD_FILE
