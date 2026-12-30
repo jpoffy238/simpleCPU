@@ -285,6 +285,28 @@ static void report(const char *type, const Speed *speed) {
 	bios_putstr("\n");
 }
 
+#define LOOP_PASSES 128
+#define LOOP_INSTRUCTIONS (LOOP_PASSES * (256UL * 4 + 2))
+
+/* Times a loop of loads, stores and branches, to show how fast the emulator
+ * runs 6502 code. */
+static unsigned long instructions_per_sec(void) {
+	unsigned long start, ms;
+
+	start = ticks();
+	asm("ldx #%w", LOOP_PASSES);
+	asm("ldy #0");
+loop:
+	asm("lda %v,y", record);
+	asm("sta %v,y", block);
+	asm("iny");
+	asm("bne %g", loop);
+	asm("dex");
+	asm("bne %g", loop);
+	ms = ticks() - start;
+	return LOOP_INSTRUCTIONS * 1000UL / (ms ? ms : 1);
+}
+
 static const char *run_speed(void) {
 	Speed writes, reads;
 
@@ -292,7 +314,9 @@ static const char *run_speed(void) {
 		bios_putstr("disk speed: no timer (needs newer firmware)\n");
 		return 0;
 	}
-	bios_putstr("disk speed\n");
+	bios_putstr("6502 instructions/sec");
+	put_column(instructions_per_sec());
+	bios_putstr("\ndisk speed\n");
 	if (!make(speed_name)) {
 		return "cannot create the speed file";
 	}
