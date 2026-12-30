@@ -108,6 +108,10 @@ static unsigned char total_pages = 1;
  * correctly after a swap_page_in(). */
 static unsigned char page_line_count[MAX_PAGES];
 
+/* Set by edits, cleared when lines[] and the page's swap file match - so
+ * paging through a file doesn't rewrite pages that haven't changed. */
+static unsigned char page_modified = 0;
+
 /* Set by status_msg(), cleared by the next draw_status() - lets a just-set
  * message (e.g. "Saved") survive one full redraw-then-keypress-wait cycle
  * before the filename/position line replaces it, instead of being
@@ -116,6 +120,19 @@ static unsigned char page_line_count[MAX_PAGES];
 static unsigned char status_pending = 0;
 
 static unsigned char dirty = DIRTY_FULL;	/* force the very first draw */
+
+/* For DIRTY_LINE: the first column whose text changed, and whether the line
+ * got one shorter (so one leftover character needs blanking). Only that
+ * tail is sent - over a serial terminal, repainting and space-padding the
+ * whole row for every keystroke is visibly slow. */
+static unsigned char edit_col;
+static unsigned char edit_erase;
+
+/* What the status row currently shows, so draw_status() sends only the
+ * characters that differ. STATUS_UNKNOWN after anything else writes there. */
+#define STATUS_UNKNOWN 0xFF
+static char status_shown[BIOS_SCREEN_COLS];
+static unsigned char status_len = STATUS_UNKNOWN;
 
 static unsigned char line_len(unsigned char i) {
 	unsigned char n = 0;
@@ -191,6 +208,7 @@ static unsigned char swap_page_out(unsigned char page) {
 			return 0;
 		}
 	}
+	page_modified = 0;
 	return 1;
 }
 
@@ -215,6 +233,7 @@ static unsigned char swap_page_in(unsigned char page) {
 			return 0;
 		}
 	}
+	page_modified = 0;
 	return 1;
 }
 
@@ -288,6 +307,10 @@ static void draw_text_row(unsigned char row, const char *text, unsigned char len
 		limit = BIOS_SCREEN_COLS - 1;
 	}
 
+	if (row == STATUS_Y) {
+		status_len = STATUS_UNKNOWN;
+	}
+
 	bios_set_x(0);
 	bios_gotoxy(row);
 	for (i = 0; i < len && i < limit; i++) {
@@ -306,6 +329,35 @@ static void status_msg(const char *msg) {
 	}
 	draw_text_row(STATUS_Y, msg, len);
 	status_pending = 1;
+}
+
+/* Rewrites just the span of the status row between the first and last
+ * characters that differ from what is already there. */
+static void draw_status_changes(const char *buf, unsigned char len) {
+	unsigned char end = len > status_len ? len : status_len;
+	unsigned char first = BIOS_SCREEN_COLS;
+	unsigned char last = 0;
+	unsigned char i;
+
+	if (end > BIOS_SCREEN_COLS - 1) {
+		end = BIOS_SCREEN_COLS - 1;	/* see draw_text_row() */
+	}
+	for (i = 0; i < end; i++) {
+		if ((i < len ? buf[i] : ' ') != (i < status_len ? status_shown[i] : ' ')) {
+			if (first == BIOS_SCREEN_COLS) {
+				first = i;
+			}
+			last = i;
+		}
+	}
+	if (first == BIOS_SCREEN_COLS) {
+		return;
+	}
+	bios_set_x(first);
+	bios_gotoxy(STATUS_Y);
+	for (i = first; i <= last; i++) {
+		bios_putch(i < len ? buf[i] : ' ');
+	}
 }
 
 static void draw_status(void) {
@@ -333,7 +385,15 @@ static void draw_status(void) {
 		len = append_str(buf, len, "/");
 		len = append_decimal(buf, len, total_pages);
 	}
-	draw_text_row(STATUS_Y, buf, len);
+	if (status_len == STATUS_UNKNOWN) {
+		draw_text_row(STATUS_Y, buf, len);
+	} else {
+		draw_status_changes(buf, len);
+	}
+	for (i = 0; i < len; i++) {
+		status_shown[i] = buf[i];
+	}
+	status_len = len;
 }
 
 /* Redraws one viewport row (screen_row, 0-based within the viewport) with
@@ -363,9 +423,28 @@ static void draw_view(void) {
 	position_cursor();
 }
 
+/* Sends the current row from edit_col on. The main loop parks the cursor. */
 static void draw_current_row(void) {
-	draw_row(cur_line - view_top, cur_line);
-	position_cursor();
+	unsigned char len = line_len(cur_line);
+	unsigned char i;
+
+	/* A tab or other control character (possible in a loaded file) makes
+	 * screen columns differ from buffer columns - repaint the whole row. */
+	for (i = 0; i < len; i++) {
+		if (lines[cur_line][i] < ' ') {
+			draw_row(cur_line - view_top, cur_line);
+			return;
+		}
+	}
+
+	bios_set_x(edit_col);
+	bios_gotoxy(VIEW_Y + (cur_line - view_top));
+	for (i = edit_col; i < len; i++) {
+		bios_putch(lines[cur_line][i]);
+	}
+	if (edit_erase) {
+		bios_putch(' ');
+	}
 }
 
 /* Keeps the cursor's logical line within the viewport by sliding view_top -
@@ -644,6 +723,7 @@ static unsigned char prompt_input(const char *prompt, char *out, unsigned char o
 		plen++;
 	}
 
+	status_len = STATUS_UNKNOWN;
 	bios_clear_eol(STATUS_Y, 0, BIOS_SCREEN_COLS);
 	bios_putstr(prompt);
 	out[0] = '\0';
@@ -708,11 +788,14 @@ static unsigned char prompt_input(const char *prompt, char *out, unsigned char o
  * A file whose content ends exactly on a PAGE_LINES boundary (the common
  * case of a standard single trailing newline landing there) doesn't get a
  * spurious trailing page for the phantom empty line that would otherwise
- * leave behind - see the l==0/col==0 check below. */
+ * leave behind - see the l==0/col==0 check below. The exception is when
+ * the line before it is blank: the phantom line is then kept, because
+ * save_file() reads an empty last line as the final line break. */
 static unsigned char load_file(void) {
 	unsigned char record[128];
 	unsigned char l, col, i, ch, last_ch;
 	unsigned char pages_used, done, is_break;
+	unsigned char last_len = 0;	/* length of the last completed line */
 
 	for (l = 0; l < PAGE_LINES; l++) {
 		lines[l][0] = '\0';
@@ -740,6 +823,7 @@ static unsigned char load_file(void) {
 
 			if (is_break || (ch != '\0' && ch != '\r' && ch != '\n' && col >= MAX_COLS)) {
 				lines[l][col] = '\0';
+				last_len = col;
 				l++;
 				col = 0;
 				if (l >= PAGE_LINES) {
@@ -763,7 +847,7 @@ static unsigned char load_file(void) {
 		}
 	}
 
-	if (l == 0 && col == 0 && pages_used > 0) {
+	if (l == 0 && col == 0 && pages_used > 0 && last_len != 0) {
 		/* The file's very last byte was itself a line break that exactly
 		 * filled the previous page - l got reset to 0 for a "next" page
 		 * that never actually received any content (nothing left to read
@@ -816,38 +900,58 @@ static void cmd_open(void) {
 	dirty = DIRTY_FULL;
 }
 
-/* Pages forward/back through the file. Flushes the current page's
- * (possibly just-edited) content to its own swap slot before swapping the
- * target page in, so edits survive a page turn. A no-op whenever
- * total_pages is 1 (the common case - nothing has ever been swapped to
- * disk at all) or the requested direction is already at the first/last
- * page. Always lands at the top of the new page (line 0) rather than
- * trying to preserve a meaningful cursor position across pages. */
-static void page_down(void) {
-	if (current_page + 1 >= total_pages) {
-		return;
+/* Makes another page the one in memory. The current page's line count and
+ * (possibly just-edited) content are stored first, so edits survive; if that
+ * write fails nothing changes, since switching would lose them. */
+static unsigned char change_page(unsigned char page) {
+	page_line_count[current_page] = line_count;
+	if (page_modified && !swap_page_out(current_page)) {
+		status_msg("Disk full");
+		return 0;
 	}
-	swap_page_out(current_page);
-	current_page++;
+	current_page = page;
 	swap_page_in(current_page);
 	line_count = page_line_count[current_page];
-	cur_line = 0;
+	return 1;
+}
+
+/* PgDn/PgUp move one screen (VIEW_H lines), crossing into the neighbouring
+ * page only from its first or last screen. A screen never spans two pages,
+ * so a page's last screen can be a short one. At either end of the file the
+ * cursor just goes to the last or first line. */
+static void page_down(void) {
+	if (view_top + VIEW_H < line_count) {
+		view_top += VIEW_H;
+	} else if (current_page + 1 < total_pages) {
+		if (!change_page(current_page + 1)) {
+			return;
+		}
+		view_top = 0;
+	} else {
+		cur_line = line_count - 1;
+		cur_col = 0;
+		return;
+	}
+	cur_line = view_top;
 	cur_col = 0;
-	view_top = 0;
 	dirty = DIRTY_FULL;
 }
 
 static void page_up(void) {
-	if (current_page == 0) {
+	if (view_top > 0) {
+		view_top = view_top > VIEW_H ? view_top - VIEW_H : 0;
+	} else if (current_page > 0) {
+		if (!change_page(current_page - 1)) {
+			return;
+		}
+		view_top = line_count > VIEW_H ? line_count - VIEW_H : 0;
+	} else {
+		cur_line = 0;
+		cur_col = 0;
 		return;
 	}
-	swap_page_out(current_page);
-	current_page--;
-	swap_page_in(current_page);
-	line_count = page_line_count[current_page];
-	cur_line = 0;
+	cur_line = view_top;
 	cur_col = 0;
-	view_top = 0;
 	dirty = DIRTY_FULL;
 }
 
@@ -891,7 +995,9 @@ static void save_file(void) {
 	 * loop below) only ever finds/reads, a separate FCB bdos.c keeps
 	 * entirely apart from write_entry for exactly this reason. */
 	if (paging) {
-		swap_page_out(orig_page);
+		if (page_modified) {
+			swap_page_out(orig_page);
+		}
 	}
 
 	bios_set_buffer(cur_name);
@@ -922,6 +1028,12 @@ static void save_file(void) {
 					}
 					col = 0;
 				}
+			}
+			/* An empty last line is how the buffer shows that the file
+			 * ends with a line break, already written above - another one
+			 * would add a blank line on every save. */
+			if (len == 0 && p == total_pages - 1 && l == page_line_count[p] - 1) {
+				break;
 			}
 			record[col++] = '\r';
 			if (col == 128) {
@@ -972,6 +1084,8 @@ static void cmd_save(void) {
 }
 
 static void handle_key(unsigned char k, unsigned char *quit_flag) {
+	unsigned char old_col = cur_col;
+
 	if (k == CTRL_X) {
 		*quit_flag = 1;
 		return;
@@ -1009,17 +1123,31 @@ static void handle_key(unsigned char k, unsigned char *quit_flag) {
 		return;
 	}
 	if (k == '\r' || k == '\n') {
+		page_modified = 1;	/* split_line() may clear it again by saving */
 		split_line();
 		dirty = DIRTY_FULL;
 		return;
 	}
 	if (k == '\b' || k == 0x7F) {
-		dirty = backspace_char() ? DIRTY_FULL : DIRTY_LINE;
+		if (backspace_char()) {
+			page_modified = 1;
+			dirty = DIRTY_FULL;
+		} else if (cur_col != old_col) {
+			dirty = DIRTY_LINE;
+			edit_col = cur_col;
+			edit_erase = 1;
+			page_modified = 1;
+		}
 		return;
 	}
 	if (k >= ' ' && k < 0x80) {
 		insert_char(k);
-		dirty = DIRTY_LINE;
+		if (cur_col != old_col) {	/* unchanged if the line is full */
+			dirty = DIRTY_LINE;
+			edit_col = old_col;
+			edit_erase = 0;
+			page_modified = 1;
+		}
 	}
 }
 
@@ -1053,8 +1181,6 @@ int main(void) {
 			draw_view();
 		} else if (dirty == DIRTY_LINE) {
 			draw_current_row();
-		} else {
-			position_cursor();
 		}
 		dirty = DIRTY_NONE;
 

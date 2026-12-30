@@ -1,99 +1,103 @@
 Modules list:
 -------------
 edit.o:
-    CODE              Offs=000000  Size=0016F6  Align=00001  Fill=0000
+    CODE              Offs=000000  Size=001A07  Align=00001  Fill=0000
     RODATA            Offs=000000  Size=00009D  Align=00001  Fill=0000
-    BSS               Offs=000000  Size=003EA1  Align=00001  Fill=0000
-    DATA              Offs=000000  Size=000009  Align=00001  Fill=0000
+    BSS               Offs=000000  Size=003EF3  Align=00001  Fill=0000
+    DATA              Offs=000000  Size=00000B  Align=00001  Fill=0000
 bios_glue.o:
-    CODE              Offs=0016F6  Size=000044  Align=00001  Fill=0000
+    CODE              Offs=001A07  Size=000044  Align=00001  Fill=0000
     ZEROPAGE          Offs=000000  Size=000001  Align=00001  Fill=0000
 bdos_glue.o:
-    CODE              Offs=00173A  Size=000021  Align=00001  Fill=0000
+    CODE              Offs=001A4B  Size=000021  Align=00001  Fill=0000
 bios_util.o:
-    CODE              Offs=00175B  Size=0000BD  Align=00001  Fill=0000
+    CODE              Offs=001A6C  Size=0000BD  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(addeqsp.o):
-    CODE              Offs=001818  Size=000011  Align=00001  Fill=0000
+    CODE              Offs=001B29  Size=000011  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(addysp.o):
-    CODE              Offs=001829  Size=00000E  Align=00001  Fill=0000
+    CODE              Offs=001B3A  Size=00000E  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(aslax7.o):
-    CODE              Offs=001837  Size=00000A  Align=00001  Fill=0000
+    CODE              Offs=001B48  Size=00000A  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(bneg.o):
-    CODE              Offs=001841  Size=00000E  Align=00001  Fill=0000
+    CODE              Offs=001B52  Size=00000E  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(condes.o):
-    CODE              Offs=00184F  Size=00000C  Align=00001  Fill=0000
-    DATA              Offs=000009  Size=000025  Align=00001  Fill=0000
+    CODE              Offs=001B60  Size=00000C  Align=00001  Fill=0000
+    DATA              Offs=00000B  Size=000025  Align=00001  Fill=0000
     ONCE              Offs=000000  Size=00000C  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(crt0.o):
     STARTUP           Offs=000000  Size=000017  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(decax1.o):
-    CODE              Offs=00185B  Size=000007  Align=00001  Fill=0000
+    CODE              Offs=001B6C  Size=000007  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(decaxy.o):
-    CODE              Offs=001862  Size=000009  Align=00001  Fill=0000
+    CODE              Offs=001B73  Size=000009  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(decsp1.o):
-    CODE              Offs=00186B  Size=000009  Align=00001  Fill=0000
+    CODE              Offs=001B7C  Size=000009  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(decsp2.o):
-    CODE              Offs=001874  Size=00000D  Align=00001  Fill=0000
+    CODE              Offs=001B85  Size=00000D  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(decsp3.o):
-    CODE              Offs=001881  Size=00000D  Align=00001  Fill=0000
+    CODE              Offs=001B92  Size=00000D  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(decsp5.o):
-    CODE              Offs=00188E  Size=00000D  Align=00001  Fill=0000
+    CODE              Offs=001B9F  Size=00000D  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(icmp.o):
-    CODE              Offs=00189B  Size=00002E  Align=00001  Fill=0000
+    CODE              Offs=001BAC  Size=00002E  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incax1.o):
-    CODE              Offs=0018C9  Size=000007  Align=00001  Fill=0000
+    CODE              Offs=001BDA  Size=000007  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incax2.o):
-    CODE              Offs=0018D0  Size=000007  Align=00001  Fill=0000
+    CODE              Offs=001BE1  Size=000007  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incax3.o):
-    CODE              Offs=0018D7  Size=000005  Align=00001  Fill=0000
+    CODE              Offs=001BE8  Size=000005  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incax5.o):
-    CODE              Offs=0018DC  Size=000005  Align=00001  Fill=0000
+    CODE              Offs=001BED  Size=000005  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incax6.o):
-    CODE              Offs=0018E1  Size=000005  Align=00001  Fill=0000
+    CODE              Offs=001BF2  Size=000005  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incax7.o):
-    CODE              Offs=0018E6  Size=000005  Align=00001  Fill=0000
+    CODE              Offs=001BF7  Size=000005  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incax8.o):
-    CODE              Offs=0018EB  Size=000005  Align=00001  Fill=0000
+    CODE              Offs=001BFC  Size=000005  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incaxy.o):
-    CODE              Offs=0018F0  Size=00000B  Align=00001  Fill=0000
+    CODE              Offs=001C01  Size=00000B  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incsp1.o):
-    CODE              Offs=0018FB  Size=000007  Align=00001  Fill=0000
+    CODE              Offs=001C0C  Size=000007  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incsp2.o):
-    CODE              Offs=001902  Size=000016  Align=00001  Fill=0000
+    CODE              Offs=001C13  Size=000016  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incsp3.o):
-    CODE              Offs=001918  Size=000005  Align=00001  Fill=0000
+    CODE              Offs=001C29  Size=000005  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(incsp4.o):
+    CODE              Offs=001C2E  Size=000005  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incsp5.o):
-    CODE              Offs=00191D  Size=000005  Align=00001  Fill=0000
+    CODE              Offs=001C33  Size=000005  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incsp6.o):
-    CODE              Offs=001922  Size=000005  Align=00001  Fill=0000
+    CODE              Offs=001C38  Size=000005  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(incsp7.o):
+    CODE              Offs=001C3D  Size=000005  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(ldaxsp.o):
-    CODE              Offs=001927  Size=000009  Align=00001  Fill=0000
+    CODE              Offs=001C42  Size=000009  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(leaaxsp.o):
-    CODE              Offs=001930  Size=00000C  Align=00001  Fill=0000
+    CODE              Offs=001C4B  Size=00000C  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(makebool.o):
-    CODE              Offs=00193C  Size=00002C  Align=00001  Fill=0000
+    CODE              Offs=001C57  Size=00002C  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(mul8.o):
-    CODE              Offs=001968  Size=00003A  Align=00001  Fill=0000
+    CODE              Offs=001C83  Size=00003A  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(popptr1.o):
-    CODE              Offs=0019A2  Size=00000E  Align=00001  Fill=0000
+    CODE              Offs=001CBD  Size=00000E  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(pusha.o):
-    CODE              Offs=0019B0  Size=000016  Align=00001  Fill=0000
+    CODE              Offs=001CCB  Size=000016  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(pushax.o):
-    CODE              Offs=0019C6  Size=00001A  Align=00001  Fill=0000
+    CODE              Offs=001CE1  Size=00001A  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(pushwsp.o):
-    CODE              Offs=0019E0  Size=00001C  Align=00001  Fill=0000
+    CODE              Offs=001CFB  Size=00001C  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(staspidx.o):
-    CODE              Offs=0019FC  Size=000016  Align=00001  Fill=0000
+    CODE              Offs=001D17  Size=000016  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(staxsp.o):
-    CODE              Offs=001A12  Size=00000B  Align=00001  Fill=0000
+    CODE              Offs=001D2D  Size=00000B  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(subysp.o):
-    CODE              Offs=001A1D  Size=00000D  Align=00001  Fill=0000
+    CODE              Offs=001D38  Size=00000D  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(udiv.o):
-    CODE              Offs=001A2A  Size=00004F  Align=00001  Fill=0000
+    CODE              Offs=001D45  Size=00004F  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(umod.o):
-    CODE              Offs=001A79  Size=000011  Align=00001  Fill=0000
+    CODE              Offs=001D94  Size=000011  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(zerobss.o):
-    CODE              Offs=001A8A  Size=000023  Align=00001  Fill=0000
+    CODE              Offs=001DA5  Size=000023  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(zeropage.o):
     ZEROPAGE          Offs=000001  Size=00001A  Align=00001  Fill=0000
 
@@ -105,51 +109,52 @@ Name                   Start     End    Size  Align
 ZEROPAGE              000011  00002B  00001B  00001
 STARTUP               000300  000316  000017  00001
 ONCE                  000317  000322  00000C  00001
-CODE                  000323  001DCF  001AAD  00001
-RODATA                001DD0  001E6C  00009D  00001
-DATA                  001E6D  001E9A  00002E  00001
-BSS                   001E9B  005D3B  003EA1  00001
+CODE                  000323  0020EA  001DC8  00001
+RODATA                0020EB  002187  00009D  00001
+DATA                  002188  0021B7  000030  00001
+BSS                   0021B8  0060AA  003EF3  00001
 
 
 Exports list by name:
 ---------------------
-__BSS_RUN__               001E9B RLA    __BSS_SIZE__              003EA1 REA    
+__BSS_RUN__               0021B8 RLA    __BSS_SIZE__              003EF3 REA    
 __CONSTRUCTOR_COUNT__     000000 REA    __CONSTRUCTOR_TABLE__     000317 RLA    
 __DESTRUCTOR_COUNT__      000000 REA    __DESTRUCTOR_TABLE__      000317 RLA    
 __STACKSTART__            008000 REA    __STARTUP__               000001 REA    
-_bdos_create_file         001A6C RLA    _bdos_delete_file         001A69 RLA    
-_bdos_find_file           001A63 RLA    _bdos_read_record         001A66 RLA    
-_bdos_write_record        001A6F RLA    _bios_clear_eol           001AAB RLA    
-_bios_clrscr              001B0A RLA    _bios_getch               001A1D RLA    
-_bios_gotoxy              001A41 RLA    _bios_putch               001A19 RLA    
-_bios_putstr              001A7E RLA    _bios_set_buffer          001A24 RLA    
-_bios_set_x               001A29 RLA    _main                     001993 RLA    
-addeq0sp                  001B3B RLA    addysp                    001B4D RLA    
-bnega                     001B68 RLA    boolne                    001C5F RLA    
-decax1                    001B7E RLA    decaxy                    001B85 RLA    
-decsp1                    001B8E RLA    decsp2                    001B97 RLA    
-decsp3                    001BA4 RLA    decsp5                    001BB1 RLA    
-donelib                   001B72 RLA    incax1                    001BEC RLA    
-incax2                    001BF3 RLA    incax3                    001BFA RLA    
-incax4                    001C13 RLA    incax5                    001BFF RLA    
-incax6                    001C04 RLA    incax7                    001C09 RLA    
-incax8                    001C0E RLA    incaxy                    001C15 RLA    
-incsp1                    001C1E RLA    incsp2                    001C2D RLA    
-incsp3                    001C3B RLA    incsp5                    001C40 RLA    
-incsp6                    001C45 RLA    initlib                   000317 RLA    
-ldax0sp                   001C4A RLA    ldaxysp                   001C4C RLA    
-leaa0sp                   001C53 RLA    leaaxsp                   001C55 RLA    
-popptr1                   001CC5 RLA    ptr1                      00001A RLZ    
-ptr4                      000020 RLZ    pusha                     001CD7 RLA    
-pusha0                    001CEB RLA    pushax                    001CED RLA    
-pushwysp                  001D05 RLA    shlax7                    001B5A RLA    
+_bdos_create_file         001D7D RLA    _bdos_delete_file         001D7A RLA    
+_bdos_find_file           001D74 RLA    _bdos_read_record         001D77 RLA    
+_bdos_write_record        001D80 RLA    _bios_clear_eol           001DBC RLA    
+_bios_clrscr              001E1B RLA    _bios_getch               001D2E RLA    
+_bios_gotoxy              001D52 RLA    _bios_putch               001D2A RLA    
+_bios_putstr              001D8F RLA    _bios_set_buffer          001D35 RLA    
+_bios_set_x               001D3A RLA    _main                     001CAA RLA    
+addeq0sp                  001E4C RLA    addysp                    001E5E RLA    
+bnega                     001E79 RLA    boolne                    001F7A RLA    
+decax1                    001E8F RLA    decaxy                    001E96 RLA    
+decsp1                    001E9F RLA    decsp2                    001EA8 RLA    
+decsp3                    001EB5 RLA    decsp5                    001EC2 RLA    
+donelib                   001E83 RLA    incax1                    001EFD RLA    
+incax2                    001F04 RLA    incax3                    001F0B RLA    
+incax4                    001F24 RLA    incax5                    001F10 RLA    
+incax6                    001F15 RLA    incax7                    001F1A RLA    
+incax8                    001F1F RLA    incaxy                    001F26 RLA    
+incsp1                    001F2F RLA    incsp2                    001F3E RLA    
+incsp3                    001F4C RLA    incsp4                    001F51 RLA    
+incsp5                    001F56 RLA    incsp6                    001F5B RLA    
+incsp7                    001F60 RLA    initlib                   000317 RLA    
+ldax0sp                   001F65 RLA    ldaxysp                   001F67 RLA    
+leaa0sp                   001F6E RLA    leaaxsp                   001F70 RLA    
+popptr1                   001FE0 RLA    ptr1                      00001A RLZ    
+ptr4                      000020 RLZ    pusha                     001FF2 RLA    
+pusha0                    002006 RLA    pushax                    002008 RLA    
+pushwysp                  002020 RLA    shlax7                    001E6B RLA    
 sp                        000012 RLZ    sreg                      000014 RLZ    
-staspidx                  001D1F RLA    stax0sp                   001D35 RLA    
-staxysp                   001D37 RLA    subysp                    001D40 RLA    
-tmp1                      000022 RLZ    tosicmp                   001BC0 RLA    
-tosmula0                  001C8B RLA    tosudiva0                 001D4D RLA    
-tosumoda0                 001D9C RLA    udiv16                    001D5E RLA    
-zerobss                   001DAD RLA    
+staspidx                  00203A RLA    stax0sp                   002050 RLA    
+staxysp                   002052 RLA    subysp                    00205B RLA    
+tmp1                      000022 RLZ    tosicmp                   001ED1 RLA    
+tosmula0                  001FA6 RLA    tosudiva0                 002068 RLA    
+tosumoda0                 0020B7 RLA    udiv16                    002079 RLA    
+zerobss                   0020C8 RLA    
 
 
 Exports list by value:
@@ -159,37 +164,38 @@ __STARTUP__               000001 REA    sp                        000012 RLZ
 sreg                      000014 RLZ    ptr1                      00001A RLZ    
 ptr4                      000020 RLZ    tmp1                      000022 RLZ    
 __CONSTRUCTOR_TABLE__     000317 RLA    __DESTRUCTOR_TABLE__      000317 RLA    
-initlib                   000317 RLA    _main                     001993 RLA    
-_bios_putch               001A19 RLA    _bios_getch               001A1D RLA    
-_bios_set_buffer          001A24 RLA    _bios_set_x               001A29 RLA    
-_bios_gotoxy              001A41 RLA    _bdos_find_file           001A63 RLA    
-_bdos_read_record         001A66 RLA    _bdos_delete_file         001A69 RLA    
-_bdos_create_file         001A6C RLA    _bdos_write_record        001A6F RLA    
-_bios_putstr              001A7E RLA    _bios_clear_eol           001AAB RLA    
-_bios_clrscr              001B0A RLA    addeq0sp                  001B3B RLA    
-addysp                    001B4D RLA    shlax7                    001B5A RLA    
-bnega                     001B68 RLA    donelib                   001B72 RLA    
-decax1                    001B7E RLA    decaxy                    001B85 RLA    
-decsp1                    001B8E RLA    decsp2                    001B97 RLA    
-decsp3                    001BA4 RLA    decsp5                    001BB1 RLA    
-tosicmp                   001BC0 RLA    incax1                    001BEC RLA    
-incax2                    001BF3 RLA    incax3                    001BFA RLA    
-incax5                    001BFF RLA    incax6                    001C04 RLA    
-incax7                    001C09 RLA    incax8                    001C0E RLA    
-incax4                    001C13 RLA    incaxy                    001C15 RLA    
-incsp1                    001C1E RLA    incsp2                    001C2D RLA    
-incsp3                    001C3B RLA    incsp5                    001C40 RLA    
-incsp6                    001C45 RLA    ldax0sp                   001C4A RLA    
-ldaxysp                   001C4C RLA    leaa0sp                   001C53 RLA    
-leaaxsp                   001C55 RLA    boolne                    001C5F RLA    
-tosmula0                  001C8B RLA    popptr1                   001CC5 RLA    
-pusha                     001CD7 RLA    pusha0                    001CEB RLA    
-pushax                    001CED RLA    pushwysp                  001D05 RLA    
-staspidx                  001D1F RLA    stax0sp                   001D35 RLA    
-staxysp                   001D37 RLA    subysp                    001D40 RLA    
-tosudiva0                 001D4D RLA    udiv16                    001D5E RLA    
-tosumoda0                 001D9C RLA    zerobss                   001DAD RLA    
-__BSS_RUN__               001E9B RLA    __BSS_SIZE__              003EA1 REA    
+initlib                   000317 RLA    _main                     001CAA RLA    
+_bios_putch               001D2A RLA    _bios_getch               001D2E RLA    
+_bios_set_buffer          001D35 RLA    _bios_set_x               001D3A RLA    
+_bios_gotoxy              001D52 RLA    _bdos_find_file           001D74 RLA    
+_bdos_read_record         001D77 RLA    _bdos_delete_file         001D7A RLA    
+_bdos_create_file         001D7D RLA    _bdos_write_record        001D80 RLA    
+_bios_putstr              001D8F RLA    _bios_clear_eol           001DBC RLA    
+_bios_clrscr              001E1B RLA    addeq0sp                  001E4C RLA    
+addysp                    001E5E RLA    shlax7                    001E6B RLA    
+bnega                     001E79 RLA    donelib                   001E83 RLA    
+decax1                    001E8F RLA    decaxy                    001E96 RLA    
+decsp1                    001E9F RLA    decsp2                    001EA8 RLA    
+decsp3                    001EB5 RLA    decsp5                    001EC2 RLA    
+tosicmp                   001ED1 RLA    incax1                    001EFD RLA    
+incax2                    001F04 RLA    incax3                    001F0B RLA    
+incax5                    001F10 RLA    incax6                    001F15 RLA    
+incax7                    001F1A RLA    incax8                    001F1F RLA    
+incax4                    001F24 RLA    incaxy                    001F26 RLA    
+incsp1                    001F2F RLA    incsp2                    001F3E RLA    
+incsp3                    001F4C RLA    incsp4                    001F51 RLA    
+incsp5                    001F56 RLA    incsp6                    001F5B RLA    
+incsp7                    001F60 RLA    ldax0sp                   001F65 RLA    
+ldaxysp                   001F67 RLA    leaa0sp                   001F6E RLA    
+leaaxsp                   001F70 RLA    boolne                    001F7A RLA    
+tosmula0                  001FA6 RLA    popptr1                   001FE0 RLA    
+pusha                     001FF2 RLA    pusha0                    002006 RLA    
+pushax                    002008 RLA    pushwysp                  002020 RLA    
+staspidx                  00203A RLA    stax0sp                   002050 RLA    
+staxysp                   002052 RLA    subysp                    00205B RLA    
+tosudiva0                 002068 RLA    udiv16                    002079 RLA    
+tosumoda0                 0020B7 RLA    zerobss                   0020C8 RLA    
+__BSS_RUN__               0021B8 RLA    __BSS_SIZE__              003EF3 REA    
 __STACKSTART__            008000 REA    
 
 
@@ -244,150 +250,163 @@ _main (edit.o):
     crt0.o                    none/crt0.s:3
 addeq0sp (addeqsp.o):
     bios_util.o               ../../../../c-shared/bios_util.s:145
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 addysp (addysp.o):
+    incsp7.o                  runtime/incsp7.s:8
     incsp6.o                  runtime/incsp6.s:8
     incsp5.o                  runtime/incsp5.s:8
+    incsp4.o                  runtime/incsp4.s:8
     incsp3.o                  runtime/incsp3.s:8
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 bnega (bneg.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
 boolne (makebool.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 decax1 (decax1.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 decaxy (decaxy.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 decsp1 (decsp1.o):
     bios_util.o               ../../../../c-shared/bios_util.s:145
     bios_util.o               ../../../../c-shared/bios_util.s:145
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 decsp2 (decsp2.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 decsp3 (decsp3.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
 decsp5 (decsp5.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
 donelib (condes.o):
     crt0.o                    none/crt0.s:4
 incax1 (incax1.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 incax2 (incax2.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
 incax3 (incax3.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 incax4 (incaxy.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
 incax5 (incax5.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
 incax6 (incax6.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
 incax7 (incax7.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
 incax8 (incax8.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
 incaxy (incaxy.o):
     incax8.o                  runtime/incax8.s:8
     incax7.o                  runtime/incax7.s:8
     incax6.o                  runtime/incax6.s:8
     incax5.o                  runtime/incax5.s:8
     incax3.o                  runtime/incax3.s:8
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 incsp1 (incsp1.o):
     bios_util.o               ../../../../c-shared/bios_util.s:145
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 incsp2 (incsp2.o):
     staspidx.o                runtime/staspidx.s:8
     popptr1.o                 runtime/popptr1.s:8
     bios_util.o               ../../../../c-shared/bios_util.s:145
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 incsp3 (incsp3.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+incsp4 (incsp4.o):
+    edit.o                    ../../../../c-shared/edit.s:3681
 incsp5 (incsp5.o):
     bios_util.o               ../../../../c-shared/bios_util.s:145
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 incsp6 (incsp6.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+incsp7 (incsp7.o):
+    edit.o                    ../../../../c-shared/edit.s:3681
 initlib (condes.o):
     crt0.o                    none/crt0.s:4
 ldax0sp (ldaxsp.o):
     bios_util.o               ../../../../c-shared/bios_util.s:145
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 ldaxysp (ldaxsp.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 leaa0sp (leaaxsp.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 leaaxsp (leaaxsp.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 popptr1 (popptr1.o):
     umod.o                    runtime/umod.s:8
     udiv.o                    runtime/udiv.s:9
@@ -407,65 +426,70 @@ ptr4 (zeropage.o):
 pusha (pusha.o):
     bios_util.o               ../../../../c-shared/bios_util.s:145
     bios_util.o               ../../../../c-shared/bios_util.s:145
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 pusha0 (pushax.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 pushax (pushax.o):
     bios_util.o               ../../../../c-shared/bios_util.s:145
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 pushwysp (pushwsp.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 shlax7 (aslax7.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 sp (zeropage.o):
     subysp.o                  runtime/subysp.s:9
     staxsp.o                  runtime/staxsp.s:8
@@ -494,54 +518,57 @@ sreg (zeropage.o):
     icmp.o                    runtime/icmp.s:9
     edit.o                    ../../../../c-shared/edit.s:10
 staspidx (staspidx.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 stax0sp (staxsp.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 staxysp (staxsp.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 subysp (subysp.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 tmp1 (zeropage.o):
     staspidx.o                runtime/staspidx.s:9
     incaxy.o                  runtime/incaxy.s:8
     decaxy.o                  runtime/decaxy.s:8
 tosicmp (icmp.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 tosmula0 (mul8.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 tosudiva0 (udiv.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 tosumoda0 (umod.o):
-    edit.o                    ../../../../c-shared/edit.s:3282
-    edit.o                    ../../../../c-shared/edit.s:3282
+    edit.o                    ../../../../c-shared/edit.s:3681
+    edit.o                    ../../../../c-shared/edit.s:3681
 udiv16 (udiv.o):
     umod.o                    runtime/umod.s:8
 zerobss (zerobss.o):
