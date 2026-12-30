@@ -77,7 +77,8 @@
  * more than one row - or, for a pure move, no row at all. */
 #define DIRTY_NONE 0		/* only the cursor itself needs repositioning */
 #define DIRTY_LINE 1		/* one row's content changed - redraw just it */
-#define DIRTY_FULL 2		/* lines shifted (split/join) or a file loaded */
+#define DIRTY_FULL 2		/* redraw every row: scrolled, a new page or a new file */
+#define DIRTY_BELOW 3	/* the rows from dirty_row down to the last line */
 
 static unsigned char lines[PAGE_LINES][MAX_COLS + 1];
 static unsigned char line_count = 1;
@@ -134,6 +135,7 @@ static unsigned char dirty = DIRTY_FULL;	/* force the very first draw */
  * whole row for every keystroke is visibly slow. */
 static unsigned char edit_col;
 static unsigned char edit_erase;
+static unsigned char dirty_row;	/* first screen row for DIRTY_BELOW */
 
 /* What the status row currently shows, so draw_status() sends only the
  * characters that differ. STATUS_UNKNOWN after anything else writes there. */
@@ -142,8 +144,12 @@ static char status_shown[BIOS_SCREEN_COLS];
 static unsigned char status_len = STATUS_UNKNOWN;
 
 static unsigned char line_len(unsigned char i) {
+	/* through a pointer: indexing lines[i][n] makes the 6502 multiply i by
+	 * 80 again for every character */
+	const unsigned char *p = lines[i];
 	unsigned char n = 0;
-	while (lines[i][n] != '\0') {
+
+	while (p[n] != '\0') {
 		n++;
 	}
 	return n;
@@ -153,10 +159,13 @@ static unsigned char line_len(unsigned char i) {
  * in this codebase (see bios_util.c/ccp.c), so every string op here is a
  * plain hand-rolled loop, same convention. */
 static void copy_line(unsigned char dest, unsigned char src) {
+	unsigned char *to = lines[dest];
+	const unsigned char *from = lines[src];
 	unsigned char i = 0;
+
 	do {
-		lines[dest][i] = lines[src][i];
-	} while (lines[src][i++] != '\0');
+		to[i] = from[i];
+	} while (from[i++] != '\0');
 }
 
 static void copy_name(char *dest, const char *src) {
@@ -459,6 +468,17 @@ static void draw_row(unsigned char screen_row, unsigned char l) {
 	draw_text_row(VIEW_Y + screen_row, (const char *) lines[l], n);
 }
 
+/* Redraws after lines were split or joined at dirty_row (a screen row). Rows
+ * above it haven't changed, and rows past the end of the file were already
+ * blank - except the one a join has just emptied, hence <= line_count. */
+static void draw_below(void) {
+	unsigned char row;
+
+	for (row = dirty_row; row < VIEW_H && view_top + row <= line_count; row++) {
+		draw_row(row, view_top + row);
+	}
+}
+
 /* Parks the hardware cursor at the screen position matching cur_line/
  * cur_col - scroll_to_caret() having already run guarantees cur_line falls
  * within [view_top, view_top + VIEW_H), so this never needs bounds-checking
@@ -482,11 +502,12 @@ static void draw_view(void) {
 static void draw_current_row(void) {
 	unsigned char len = line_len(cur_line);
 	unsigned char i;
+	const unsigned char *text = lines[cur_line];
 
 	/* A tab or other control character (possible in a loaded file) makes
 	 * screen columns differ from buffer columns - repaint the whole row. */
 	for (i = 0; i < len; i++) {
-		if (lines[cur_line][i] < ' ') {
+		if (text[i] < ' ') {
 			draw_row(cur_line - view_top, cur_line);
 			return;
 		}
@@ -495,7 +516,7 @@ static void draw_current_row(void) {
 	bios_set_x(edit_col);
 	bios_gotoxy(VIEW_Y + (cur_line - view_top));
 	for (i = edit_col; i < len; i++) {
-		bios_putch(lines[cur_line][i]);
+		bios_putch(text[i]);
 	}
 	if (edit_erase) {
 		bios_putch(' ');
@@ -781,6 +802,7 @@ static unsigned char load_file(void) {
 	unsigned char l, col, i, ch, last_ch;
 	unsigned char pages_used, done, is_break;
 	unsigned char last_len = 0;	/* length of the last completed line */
+	unsigned char *fill;		/* lines[l], to save a multiply per byte */
 
 	for (l = 0; l < PAGE_LINES; l++) {
 		lines[l][0] = '\0';
@@ -800,6 +822,7 @@ static unsigned char load_file(void) {
 	pages_used = 0;
 	done = 0;
 
+	fill = lines[0];
 	while (!done) {
 		bios_set_buffer(record);
 		if (!bdos_read_record()) {
@@ -828,10 +851,11 @@ static unsigned char load_file(void) {
 						done = 1;
 					}
 				}
+				fill = lines[l];
 			}
 			if (!is_break && !done && ch != '\0' && ch != '\r' && ch != '\n') {
-				lines[l][col++] = ch;
-				lines[l][col] = '\0';
+				fill[col++] = ch;
+				fill[col] = '\0';
 			}
 			last_ch = ch;
 		}
@@ -956,6 +980,7 @@ static void page_up(void) {
 static unsigned char write_content(void) {
 	unsigned char record[128];
 	unsigned char l, i, col, len, p;
+	const unsigned char *text;
 
 	col = 0;
 	for (p = 0; p < total_pages; p++) {
@@ -964,8 +989,9 @@ static unsigned char write_content(void) {
 		}
 		for (l = 0; l < page_line_count[p]; l++) {
 			len = line_len(l);
+			text = lines[l];
 			for (i = 0; i < len; i++) {
-				record[col++] = lines[l][i];
+				record[col++] = text[i];
 				if (col == 128) {
 					bios_set_buffer(record);
 					if (!bdos_write_record()) {
@@ -1141,15 +1167,27 @@ static void handle_key(unsigned char k, unsigned char *quit_flag) {
 		return;
 	}
 	if (k == '\r' || k == '\n') {
+		unsigned char pages = total_pages;
+		unsigned char from = cur_line;
+
 		page_modified = 1;
 		split_line();
-		dirty = DIRTY_FULL;
+		/* splitting a full page changes which lines are on screen */
+		if (total_pages != pages || from < view_top) {
+			dirty = DIRTY_FULL;
+		} else {
+			dirty = DIRTY_BELOW;
+			dirty_row = from - view_top;
+		}
 		return;
 	}
 	if (k == '\b' || k == 0x7F) {
 		if (backspace_char()) {
 			page_modified = 1;
-			dirty = DIRTY_FULL;
+			/* joined two lines; cur_line is now the upper one. If it is
+			 * above the screen, scrolling to it redraws everything. */
+			dirty = DIRTY_BELOW;
+			dirty_row = cur_line < view_top ? 0 : cur_line - view_top;
 		} else if (cur_col != old_col) {
 			dirty = DIRTY_LINE;
 			edit_col = cur_col;
@@ -1197,6 +1235,8 @@ int main(void) {
 
 		if (dirty == DIRTY_FULL) {
 			draw_view();
+		} else if (dirty == DIRTY_BELOW) {
+			draw_below();
 		} else if (dirty == DIRTY_LINE) {
 			draw_current_row();
 		}
