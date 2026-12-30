@@ -56,8 +56,8 @@ graphics.bin: $(CSHARED)/graphics.c bios_glue.s bdos_glue.s $(CSHARED)/bios_util
 edit.bin: $(CSHARED)/edit.c bios_glue.s bdos_glue.s $(CSHARED)/bios_util.c simplecpu.cfg $(CSHARED)/bios.h $(CSHARED)/bdos.h
 	$(CC65) $(CFLAGS) -C simplecpu.cfg -m edit.map -o edit.bin $(CSHARED)/edit.c bios_glue.s bdos_glue.s $(CSHARED)/bios_util.c
 
-rtest.bin: $(CSHARED)/rtest.c bios_glue.s bdos_glue.s $(CSHARED)/bios_util.c simplecpu.cfg $(CSHARED)/bios.h $(CSHARED)/bdos.h
-	$(CC65) $(CFLAGS) -C simplecpu.cfg -m rtest.map -o rtest.bin $(CSHARED)/rtest.c bios_glue.s bdos_glue.s $(CSHARED)/bios_util.c
+rtest.bin: $(CSHARED)/rtest.c $(CSHARED)/blockio.c $(CSHARED)/blockio.h bios_glue.s bdos_glue.s $(CSHARED)/bios_util.c simplecpu.cfg $(CSHARED)/bios.h $(CSHARED)/bdos.h
+	$(CC65) $(CFLAGS) -C simplecpu.cfg -m rtest.map -o rtest.bin $(CSHARED)/rtest.c $(CSHARED)/blockio.c bios_glue.s bdos_glue.s $(CSHARED)/bios_util.c
 
 %.bin: %.c bios_glue.s bdos_glue.s $(CSHARED)/bios_util.c simplecpu.cfg $(CSHARED)/bios.h $(CSHARED)/bdos.h
 	$(CC65) $(CFLAGS) -C simplecpu.cfg -m $*.map -o $@ $< bios_glue.s bdos_glue.s $(CSHARED)/bios_util.c
