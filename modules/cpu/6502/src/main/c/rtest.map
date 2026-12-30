@@ -1,0 +1,299 @@
+Modules list:
+-------------
+rtest.o:
+    CODE              Offs=000000  Size=0002A4  Align=00001  Fill=0000
+    RODATA            Offs=000000  Size=000107  Align=00001  Fill=0000
+    BSS               Offs=000000  Size=000148  Align=00001  Fill=0000
+bios_glue.o:
+    CODE              Offs=0002A4  Size=000044  Align=00001  Fill=0000
+    ZEROPAGE          Offs=000000  Size=000001  Align=00001  Fill=0000
+bdos_glue.o:
+    CODE              Offs=0002E8  Size=000027  Align=00001  Fill=0000
+bios_util.o:
+    CODE              Offs=00030F  Size=0000BD  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(add.o):
+    CODE              Offs=0003CC  Size=00001C  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(addeqsp.o):
+    CODE              Offs=0003E8  Size=000011  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(addysp.o):
+    CODE              Offs=0003F9  Size=00000E  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(condes.o):
+    CODE              Offs=000407  Size=00000C  Align=00001  Fill=0000
+    DATA              Offs=000000  Size=000025  Align=00001  Fill=0000
+    ONCE              Offs=000000  Size=00000C  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(crt0.o):
+    STARTUP           Offs=000000  Size=000017  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(decsp1.o):
+    CODE              Offs=000413  Size=000009  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(decsp2.o):
+    CODE              Offs=00041C  Size=00000D  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(icmp.o):
+    CODE              Offs=000429  Size=00002E  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(incaxy.o):
+    CODE              Offs=000457  Size=00000B  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(incsp1.o):
+    CODE              Offs=000462  Size=000007  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(incsp2.o):
+    CODE              Offs=000469  Size=000016  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(incsp5.o):
+    CODE              Offs=00047F  Size=000005  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(ldaxsp.o):
+    CODE              Offs=000484  Size=000009  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(mod.o):
+    CODE              Offs=00048D  Size=000011  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(mul8.o):
+    CODE              Offs=00049E  Size=00003A  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(negabs.o):
+    CODE              Offs=0004D8  Size=000012  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(popptr1.o):
+    CODE              Offs=0004EA  Size=00000E  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(pusha.o):
+    CODE              Offs=0004F8  Size=000016  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(pushax.o):
+    CODE              Offs=00050E  Size=00001A  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(shelp.o):
+    CODE              Offs=000528  Size=000020  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(staspidx.o):
+    CODE              Offs=000548  Size=000016  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(udiv.o):
+    CODE              Offs=00055E  Size=00004F  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(zerobss.o):
+    CODE              Offs=0005AD  Size=000023  Align=00001  Fill=0000
+/home/jpoffen/git/cc65/lib/none.lib(zeropage.o):
+    ZEROPAGE          Offs=000001  Size=00001A  Align=00001  Fill=0000
+
+
+Segment list:
+-------------
+Name                   Start     End    Size  Align
+----------------------------------------------------
+ZEROPAGE              000011  00002B  00001B  00001
+STARTUP               000300  000316  000017  00001
+ONCE                  000317  000322  00000C  00001
+CODE                  000323  0008F2  0005D0  00001
+RODATA                0008F3  0009F9  000107  00001
+DATA                  0009FA  000A1E  000025  00001
+BSS                   000A1F  000B66  000148  00001
+
+
+Exports list by name:
+---------------------
+__BSS_RUN__               000A1F RLA    __BSS_SIZE__              000148 REA    
+__CONSTRUCTOR_COUNT__     000000 REA    __CONSTRUCTOR_TABLE__     000317 RLA    
+__DESTRUCTOR_COUNT__      000000 REA    __DESTRUCTOR_TABLE__      000317 RLA    
+__STACKSTART__            008000 REA    __STARTUP__               000001 REA    
+_bdos_create_file         00061A RLA    _bdos_delete_file         000617 RLA    
+_bdos_find_file           000611 RLA    _bdos_read_record         000614 RLA    
+_bdos_seek                00062C RLA    _bdos_update_record       00062F RLA    
+_bios_gotoxy              0005EF RLA    _bios_putch               0005C7 RLA    
+_bios_putstr              000632 RLA    _bios_set_buffer          0005D2 RLA    
+_bios_set_x               0005D7 RLA    _main                     00058F RLA    
+addeq0sp                  00070B RLA    addysp                    00071D RLA    
+decsp1                    000736 RLA    decsp2                    00073F RLA    
+donelib                   00072A RLA    incaxy                    00077C RLA    
+incsp1                    000785 RLA    incsp2                    000794 RLA    
+incsp5                    0007A2 RLA    initlib                   000317 RLA    
+ldax0sp                   0007A7 RLA    negax                     0007FF RLA    
+popax                     00078C RLA    popptr1                   00080D RLA    
+popsargsudiv16            00084B RLA    ptr1                      00001A RLZ    
+ptr4                      000020 RLZ    pusha                     00081F RLA    
+pusha0                    000833 RLA    pushax                    000835 RLA    
+sp                        000012 RLZ    sreg                      000014 RLZ    
+staspidx                  00086B RLA    tmp1                      000022 RLZ    
+tmp2                      000023 RLZ    tosaddax                  0006F1 RLA    
+tosicmp0                  00074C RLA    tosmoda0                  0007B0 RLA    
+tosumula0                 0007C1 RLA    udiv16                    000892 RLA    
+zerobss                   0008D0 RLA    
+
+
+Exports list by value:
+----------------------
+__CONSTRUCTOR_COUNT__     000000 REA    __DESTRUCTOR_COUNT__      000000 REA    
+__STARTUP__               000001 REA    sp                        000012 RLZ    
+sreg                      000014 RLZ    ptr1                      00001A RLZ    
+ptr4                      000020 RLZ    tmp1                      000022 RLZ    
+tmp2                      000023 RLZ    __BSS_SIZE__              000148 REA    
+__CONSTRUCTOR_TABLE__     000317 RLA    __DESTRUCTOR_TABLE__      000317 RLA    
+initlib                   000317 RLA    _main                     00058F RLA    
+_bios_putch               0005C7 RLA    _bios_set_buffer          0005D2 RLA    
+_bios_set_x               0005D7 RLA    _bios_gotoxy              0005EF RLA    
+_bdos_find_file           000611 RLA    _bdos_read_record         000614 RLA    
+_bdos_delete_file         000617 RLA    _bdos_create_file         00061A RLA    
+_bdos_seek                00062C RLA    _bdos_update_record       00062F RLA    
+_bios_putstr              000632 RLA    tosaddax                  0006F1 RLA    
+addeq0sp                  00070B RLA    addysp                    00071D RLA    
+donelib                   00072A RLA    decsp1                    000736 RLA    
+decsp2                    00073F RLA    tosicmp0                  00074C RLA    
+incaxy                    00077C RLA    incsp1                    000785 RLA    
+popax                     00078C RLA    incsp2                    000794 RLA    
+incsp5                    0007A2 RLA    ldax0sp                   0007A7 RLA    
+tosmoda0                  0007B0 RLA    tosumula0                 0007C1 RLA    
+negax                     0007FF RLA    popptr1                   00080D RLA    
+pusha                     00081F RLA    pusha0                    000833 RLA    
+pushax                    000835 RLA    popsargsudiv16            00084B RLA    
+staspidx                  00086B RLA    udiv16                    000892 RLA    
+zerobss                   0008D0 RLA    __BSS_RUN__               000A1F RLA    
+__STACKSTART__            008000 REA    
+
+
+Imports list:
+-------------
+__BSS_RUN__ ([linker generated]):
+    zerobss.o                 common/zerobss.s:8
+__BSS_SIZE__ ([linker generated]):
+    zerobss.o                 common/zerobss.s:8
+__CONSTRUCTOR_COUNT__ ([linker generated]):
+    condes.o                  runtime/condes.s:18
+__CONSTRUCTOR_TABLE__ ([linker generated]):
+    condes.o                  runtime/condes.s:18
+__DESTRUCTOR_COUNT__ ([linker generated]):
+    condes.o                  runtime/condes.s:19
+__DESTRUCTOR_TABLE__ ([linker generated]):
+    condes.o                  runtime/condes.s:19
+__STACKSTART__ ([linker generated]):
+    crt0.o                    none/crt0.s:5
+__STARTUP__ (crt0.o):
+    rtest.o                   ../../../../c-shared/rtest.s:13
+_bdos_create_file (bdos_glue.o):
+    rtest.o                   ../../../../c-shared/rtest.s:19
+_bdos_delete_file (bdos_glue.o):
+    rtest.o                   ../../../../c-shared/rtest.s:18
+_bdos_find_file (bdos_glue.o):
+    rtest.o                   ../../../../c-shared/rtest.s:16
+_bdos_read_record (bdos_glue.o):
+    rtest.o                   ../../../../c-shared/rtest.s:17
+_bdos_seek (bdos_glue.o):
+    rtest.o                   ../../../../c-shared/rtest.s:20
+_bdos_update_record (bdos_glue.o):
+    rtest.o                   ../../../../c-shared/rtest.s:21
+_bios_gotoxy (bios_glue.o):
+    bios_util.o               ../../../../c-shared/bios_util.s:16
+_bios_putch (bios_glue.o):
+    bios_util.o               ../../../../c-shared/bios_util.s:13
+_bios_putstr (bios_util.o):
+    rtest.o                   ../../../../c-shared/rtest.s:14
+_bios_set_buffer (bios_glue.o):
+    rtest.o                   ../../../../c-shared/rtest.s:15
+_bios_set_x (bios_glue.o):
+    bios_util.o               ../../../../c-shared/bios_util.s:15
+_main (rtest.o):
+    crt0.o                    none/crt0.s:3
+addeq0sp (addeqsp.o):
+    bios_util.o               ../../../../c-shared/bios_util.s:145
+addysp (addysp.o):
+    incsp5.o                  runtime/incsp5.s:8
+decsp1 (decsp1.o):
+    bios_util.o               ../../../../c-shared/bios_util.s:145
+    bios_util.o               ../../../../c-shared/bios_util.s:145
+    rtest.o                   ../../../../c-shared/rtest.s:485
+    rtest.o                   ../../../../c-shared/rtest.s:485
+decsp2 (decsp2.o):
+    rtest.o                   ../../../../c-shared/rtest.s:485
+donelib (condes.o):
+    crt0.o                    none/crt0.s:4
+incaxy (incaxy.o):
+    rtest.o                   ../../../../c-shared/rtest.s:485
+incsp1 (incsp1.o):
+    bios_util.o               ../../../../c-shared/bios_util.s:145
+    rtest.o                   ../../../../c-shared/rtest.s:485
+    rtest.o                   ../../../../c-shared/rtest.s:485
+incsp2 (incsp2.o):
+    staspidx.o                runtime/staspidx.s:8
+    popptr1.o                 runtime/popptr1.s:8
+    bios_util.o               ../../../../c-shared/bios_util.s:145
+    rtest.o                   ../../../../c-shared/rtest.s:485
+    rtest.o                   ../../../../c-shared/rtest.s:485
+    rtest.o                   ../../../../c-shared/rtest.s:485
+incsp5 (incsp5.o):
+    bios_util.o               ../../../../c-shared/bios_util.s:145
+initlib (condes.o):
+    crt0.o                    none/crt0.s:4
+ldax0sp (ldaxsp.o):
+    bios_util.o               ../../../../c-shared/bios_util.s:145
+    rtest.o                   ../../../../c-shared/rtest.s:485
+negax (negabs.o):
+    shelp.o                   runtime/shelp.s:11
+    mod.o                     runtime/mod.s:11
+popax (incsp2.o):
+    shelp.o                   runtime/shelp.s:11
+popptr1 (popptr1.o):
+    udiv.o                    runtime/udiv.s:9
+    mul8.o                    runtime/mul8.s:9
+popsargsudiv16 (shelp.o):
+    mod.o                     runtime/mod.s:11
+ptr1 (zeropage.o):
+    zerobss.o                 common/zerobss.s:9
+    udiv.o                    runtime/udiv.s:10
+    staspidx.o                runtime/staspidx.s:9
+    shelp.o                   runtime/shelp.s:12
+    popptr1.o                 runtime/popptr1.s:9
+    mul8.o                    runtime/mul8.s:10
+    bios_util.o               ../../../../c-shared/bios_util.s:11
+    rtest.o                   ../../../../c-shared/rtest.s:11
+ptr4 (zeropage.o):
+    udiv.o                    runtime/udiv.s:10
+    shelp.o                   runtime/shelp.s:12
+    mul8.o                    runtime/mul8.s:10
+pusha (pusha.o):
+    bios_util.o               ../../../../c-shared/bios_util.s:145
+    bios_util.o               ../../../../c-shared/bios_util.s:145
+    rtest.o                   ../../../../c-shared/rtest.s:485
+    rtest.o                   ../../../../c-shared/rtest.s:485
+    rtest.o                   ../../../../c-shared/rtest.s:485
+    rtest.o                   ../../../../c-shared/rtest.s:485
+pusha0 (pushax.o):
+    rtest.o                   ../../../../c-shared/rtest.s:485
+    rtest.o                   ../../../../c-shared/rtest.s:485
+pushax (pushax.o):
+    bios_util.o               ../../../../c-shared/bios_util.s:145
+    rtest.o                   ../../../../c-shared/rtest.s:485
+    rtest.o                   ../../../../c-shared/rtest.s:485
+    rtest.o                   ../../../../c-shared/rtest.s:485
+    rtest.o                   ../../../../c-shared/rtest.s:485
+sp (zeropage.o):
+    addysp.o                  runtime/addysp.s:8
+    staspidx.o                runtime/staspidx.s:9
+    pushax.o                  runtime/pushax.s:8
+    pusha.o                   runtime/pusha.s:8
+    popptr1.o                 runtime/popptr1.s:9
+    ldaxsp.o                  runtime/ldaxsp.s:8
+    incsp2.o                  runtime/incsp2.s:8
+    incsp1.o                  runtime/incsp1.s:8
+    icmp.o                    runtime/icmp.s:9
+    decsp2.o                  runtime/decsp2.s:8
+    decsp1.o                  runtime/decsp1.s:8
+    crt0.o                    /home/jpoffen/git/cc65/asminc/zeropage.inc:11
+    addeqsp.o                 runtime/addeqsp.s:8
+    add.o                     runtime/add.s:12
+    bios_util.o               ../../../../c-shared/bios_util.s:10
+    rtest.o                   ../../../../c-shared/rtest.s:10
+sreg (zeropage.o):
+    udiv.o                    runtime/udiv.s:10
+    mod.o                     runtime/mod.s:12
+    icmp.o                    runtime/icmp.s:9
+    rtest.o                   ../../../../c-shared/rtest.s:10
+staspidx (staspidx.o):
+    rtest.o                   ../../../../c-shared/rtest.s:485
+tmp1 (zeropage.o):
+    staspidx.o                runtime/staspidx.s:9
+    shelp.o                   runtime/shelp.s:12
+    mod.o                     runtime/mod.s:12
+    incaxy.o                  runtime/incaxy.s:8
+    add.o                     runtime/add.s:12
+tmp2 (zeropage.o):
+    shelp.o                   runtime/shelp.s:12
+tosaddax (add.o):
+    rtest.o                   ../../../../c-shared/rtest.s:485
+    rtest.o                   ../../../../c-shared/rtest.s:485
+tosicmp0 (icmp.o):
+    rtest.o                   ../../../../c-shared/rtest.s:485
+tosmoda0 (mod.o):
+    rtest.o                   ../../../../c-shared/rtest.s:485
+tosumula0 (mul8.o):
+    rtest.o                   ../../../../c-shared/rtest.s:485
+    rtest.o                   ../../../../c-shared/rtest.s:485
+udiv16 (udiv.o):
+    shelp.o                   runtime/shelp.s:11
+zerobss (zerobss.o):
+    crt0.o                    none/crt0.s:3
+

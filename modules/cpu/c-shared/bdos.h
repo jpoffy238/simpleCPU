@@ -79,6 +79,15 @@ unsigned char bdos_rename_file(void);
 unsigned char bdos_run_file(void);
 unsigned int bdos_free_blocks(void);
 
+/* Random access to the file opened by bdos_find_file(), by 128-byte record
+ * number from 0. bdos_seek() sets the position (0 if past the end of the
+ * file - the record just after the last is allowed); bdos_read_record()
+ * reads from there, and bdos_update_record() writes the buffer there,
+ * replacing a record or appending one, and moves on. No gaps, no close call.
+ * 6502 only so far. */
+unsigned char bdos_seek(unsigned int record);
+unsigned char bdos_update_record(void);
+
 /* The disk's total allocation block count - a compile-time constant for the
  * one disk geometry this project supports (IBM3740), so it costs nothing to
  * expose directly rather than through a jump-table call. Must stay in sync

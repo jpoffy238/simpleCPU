@@ -9,89 +9,89 @@ bios_glue.o:
     CODE              Offs=001D5C  Size=000044  Align=00001  Fill=0000
     ZEROPAGE          Offs=000000  Size=000001  Align=00001  Fill=0000
 bdos_glue.o:
-    CODE              Offs=001DA0  Size=000021  Align=00001  Fill=0000
+    CODE              Offs=001DA0  Size=000027  Align=00001  Fill=0000
 bios_util.o:
-    CODE              Offs=001DC1  Size=0000BD  Align=00001  Fill=0000
+    CODE              Offs=001DC7  Size=0000BD  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(addeqsp.o):
-    CODE              Offs=001E7E  Size=000011  Align=00001  Fill=0000
+    CODE              Offs=001E84  Size=000011  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(addysp.o):
-    CODE              Offs=001E8F  Size=00000E  Align=00001  Fill=0000
+    CODE              Offs=001E95  Size=00000E  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(aslax7.o):
-    CODE              Offs=001E9D  Size=00000A  Align=00001  Fill=0000
+    CODE              Offs=001EA3  Size=00000A  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(bneg.o):
-    CODE              Offs=001EA7  Size=00000E  Align=00001  Fill=0000
+    CODE              Offs=001EAD  Size=00000E  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(condes.o):
-    CODE              Offs=001EB5  Size=00000C  Align=00001  Fill=0000
+    CODE              Offs=001EBB  Size=00000C  Align=00001  Fill=0000
     DATA              Offs=000015  Size=000025  Align=00001  Fill=0000
     ONCE              Offs=000000  Size=00000C  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(crt0.o):
     STARTUP           Offs=000000  Size=000017  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(decax1.o):
-    CODE              Offs=001EC1  Size=000007  Align=00001  Fill=0000
+    CODE              Offs=001EC7  Size=000007  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(decaxy.o):
-    CODE              Offs=001EC8  Size=000009  Align=00001  Fill=0000
+    CODE              Offs=001ECE  Size=000009  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(decsp1.o):
-    CODE              Offs=001ED1  Size=000009  Align=00001  Fill=0000
+    CODE              Offs=001ED7  Size=000009  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(decsp2.o):
-    CODE              Offs=001EDA  Size=00000D  Align=00001  Fill=0000
+    CODE              Offs=001EE0  Size=00000D  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(decsp3.o):
-    CODE              Offs=001EE7  Size=00000D  Align=00001  Fill=0000
+    CODE              Offs=001EED  Size=00000D  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(decsp5.o):
-    CODE              Offs=001EF4  Size=00000D  Align=00001  Fill=0000
+    CODE              Offs=001EFA  Size=00000D  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(icmp.o):
-    CODE              Offs=001F01  Size=00002E  Align=00001  Fill=0000
+    CODE              Offs=001F07  Size=00002E  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incax1.o):
-    CODE              Offs=001F2F  Size=000007  Align=00001  Fill=0000
+    CODE              Offs=001F35  Size=000007  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incax2.o):
-    CODE              Offs=001F36  Size=000007  Align=00001  Fill=0000
+    CODE              Offs=001F3C  Size=000007  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incax3.o):
-    CODE              Offs=001F3D  Size=000005  Align=00001  Fill=0000
+    CODE              Offs=001F43  Size=000005  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incaxy.o):
-    CODE              Offs=001F42  Size=00000B  Align=00001  Fill=0000
+    CODE              Offs=001F48  Size=00000B  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incsp1.o):
-    CODE              Offs=001F4D  Size=000007  Align=00001  Fill=0000
+    CODE              Offs=001F53  Size=000007  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incsp2.o):
-    CODE              Offs=001F54  Size=000016  Align=00001  Fill=0000
+    CODE              Offs=001F5A  Size=000016  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incsp3.o):
-    CODE              Offs=001F6A  Size=000005  Align=00001  Fill=0000
+    CODE              Offs=001F70  Size=000005  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incsp4.o):
-    CODE              Offs=001F6F  Size=000005  Align=00001  Fill=0000
+    CODE              Offs=001F75  Size=000005  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incsp5.o):
-    CODE              Offs=001F74  Size=000005  Align=00001  Fill=0000
+    CODE              Offs=001F7A  Size=000005  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incsp6.o):
-    CODE              Offs=001F79  Size=000005  Align=00001  Fill=0000
+    CODE              Offs=001F7F  Size=000005  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(incsp7.o):
-    CODE              Offs=001F7E  Size=000005  Align=00001  Fill=0000
+    CODE              Offs=001F84  Size=000005  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(ldaxsp.o):
-    CODE              Offs=001F83  Size=000009  Align=00001  Fill=0000
+    CODE              Offs=001F89  Size=000009  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(leaaxsp.o):
-    CODE              Offs=001F8C  Size=00000C  Align=00001  Fill=0000
+    CODE              Offs=001F92  Size=00000C  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(makebool.o):
-    CODE              Offs=001F98  Size=00002C  Align=00001  Fill=0000
+    CODE              Offs=001F9E  Size=00002C  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(mul8.o):
-    CODE              Offs=001FC4  Size=00003A  Align=00001  Fill=0000
+    CODE              Offs=001FCA  Size=00003A  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(popptr1.o):
-    CODE              Offs=001FFE  Size=00000E  Align=00001  Fill=0000
+    CODE              Offs=002004  Size=00000E  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(pusha.o):
-    CODE              Offs=00200C  Size=000016  Align=00001  Fill=0000
+    CODE              Offs=002012  Size=000016  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(pushax.o):
-    CODE              Offs=002022  Size=00001A  Align=00001  Fill=0000
+    CODE              Offs=002028  Size=00001A  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(pushwsp.o):
-    CODE              Offs=00203C  Size=00001C  Align=00001  Fill=0000
+    CODE              Offs=002042  Size=00001C  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(shrax7.o):
-    CODE              Offs=002058  Size=000009  Align=00001  Fill=0000
+    CODE              Offs=00205E  Size=000009  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(staspidx.o):
-    CODE              Offs=002061  Size=000016  Align=00001  Fill=0000
+    CODE              Offs=002067  Size=000016  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(staxsp.o):
-    CODE              Offs=002077  Size=00000B  Align=00001  Fill=0000
+    CODE              Offs=00207D  Size=00000B  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(subysp.o):
-    CODE              Offs=002082  Size=00000D  Align=00001  Fill=0000
+    CODE              Offs=002088  Size=00000D  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(udiv.o):
-    CODE              Offs=00208F  Size=00004F  Align=00001  Fill=0000
+    CODE              Offs=002095  Size=00004F  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(umod.o):
-    CODE              Offs=0020DE  Size=000011  Align=00001  Fill=0000
+    CODE              Offs=0020E4  Size=000011  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(zerobss.o):
-    CODE              Offs=0020EF  Size=000023  Align=00001  Fill=0000
+    CODE              Offs=0020F5  Size=000023  Align=00001  Fill=0000
 /home/jpoffen/git/cc65/lib/none.lib(zeropage.o):
     ZEROPAGE          Offs=000001  Size=00001A  Align=00001  Fill=0000
 
@@ -103,15 +103,15 @@ Name                   Start     End    Size  Align
 ZEROPAGE              000011  00002B  00001B  00001
 STARTUP               000300  000316  000017  00001
 ONCE                  000317  000322  00000C  00001
-CODE                  000323  002434  002112  00001
-RODATA                002435  002575  000141  00001
-DATA                  002576  0025AF  00003A  00001
-BSS                   0025B0  0064FA  003F4B  00001
+CODE                  000323  00243A  002118  00001
+RODATA                00243B  00257B  000141  00001
+DATA                  00257C  0025B5  00003A  00001
+BSS                   0025B6  006500  003F4B  00001
 
 
 Exports list by name:
 ---------------------
-__BSS_RUN__               0025B0 RLA    __BSS_SIZE__              003F4B REA    
+__BSS_RUN__               0025B6 RLA    __BSS_SIZE__              003F4B REA    
 __CONSTRUCTOR_COUNT__     000000 REA    __CONSTRUCTOR_TABLE__     000317 RLA    
 __DESTRUCTOR_COUNT__      000000 REA    __DESTRUCTOR_TABLE__      000317 RLA    
 __STACKSTART__            008000 REA    __STARTUP__               000001 REA    
@@ -119,36 +119,36 @@ _bdos_create_file         0020D2 RLA    _bdos_delete_file         0020CF RLA
 _bdos_find_file           0020C9 RLA    _bdos_next_entry          0020C6 RLA    
 _bdos_read_record         0020CC RLA    _bdos_rename_file         0020DB RLA    
 _bdos_rewind_dir          0020C3 RLA    _bdos_write_record        0020D5 RLA    
-_bios_clear_eol           002111 RLA    _bios_clrscr              002170 RLA    
+_bios_clear_eol           002117 RLA    _bios_clrscr              002176 RLA    
 _bios_getch               002083 RLA    _bios_gotoxy              0020A7 RLA    
-_bios_putch               00207F RLA    _bios_putstr              0020E4 RLA    
+_bios_putch               00207F RLA    _bios_putstr              0020EA RLA    
 _bios_set_buffer          00208A RLA    _bios_set_x               00208F RLA    
-_main                     001FFC RLA    addeq0sp                  0021A1 RLA    
-addysp                    0021B3 RLA    bnega                     0021CE RLA    
-boolne                    0022BB RLA    decax1                    0021E4 RLA    
-decaxy                    0021EB RLA    decsp1                    0021F4 RLA    
-decsp2                    0021FD RLA    decsp3                    00220A RLA    
-decsp5                    002217 RLA    donelib                   0021D8 RLA    
-incax1                    002252 RLA    incax2                    002259 RLA    
-incax3                    002260 RLA    incaxy                    002267 RLA    
-incsp1                    002270 RLA    incsp2                    00227F RLA    
-incsp3                    00228D RLA    incsp4                    002292 RLA    
-incsp5                    002297 RLA    incsp6                    00229C RLA    
-incsp7                    0022A1 RLA    initlib                   000317 RLA    
-ldax0sp                   0022A6 RLA    ldaxysp                   0022A8 RLA    
-leaa0sp                   0022AF RLA    leaaxsp                   0022B1 RLA    
-popptr1                   002321 RLA    ptr1                      00001A RLZ    
-ptr4                      000020 RLZ    pusha                     002333 RLA    
-pusha0                    002347 RLA    pushax                    002349 RLA    
-pushwysp                  002361 RLA    shlax7                    0021C0 RLA    
-shrax7                    00237B RLA    sp                        000012 RLZ    
-sreg                      000014 RLZ    staspidx                  002384 RLA    
-stax0sp                   00239A RLA    staxysp                   00239C RLA    
-subysp                    0023A5 RLA    tmp1                      000022 RLZ    
-tosicmp                   002226 RLA    tosicmp0                  002224 RLA    
-tosmula0                  0022E7 RLA    tosudiva0                 0023B2 RLA    
-tosumoda0                 002401 RLA    tosumula0                 0022E7 RLA    
-udiv16                    0023C3 RLA    zerobss                   002412 RLA    
+_main                     001FFC RLA    addeq0sp                  0021A7 RLA    
+addysp                    0021B9 RLA    bnega                     0021D4 RLA    
+boolne                    0022C1 RLA    decax1                    0021EA RLA    
+decaxy                    0021F1 RLA    decsp1                    0021FA RLA    
+decsp2                    002203 RLA    decsp3                    002210 RLA    
+decsp5                    00221D RLA    donelib                   0021DE RLA    
+incax1                    002258 RLA    incax2                    00225F RLA    
+incax3                    002266 RLA    incaxy                    00226D RLA    
+incsp1                    002276 RLA    incsp2                    002285 RLA    
+incsp3                    002293 RLA    incsp4                    002298 RLA    
+incsp5                    00229D RLA    incsp6                    0022A2 RLA    
+incsp7                    0022A7 RLA    initlib                   000317 RLA    
+ldax0sp                   0022AC RLA    ldaxysp                   0022AE RLA    
+leaa0sp                   0022B5 RLA    leaaxsp                   0022B7 RLA    
+popptr1                   002327 RLA    ptr1                      00001A RLZ    
+ptr4                      000020 RLZ    pusha                     002339 RLA    
+pusha0                    00234D RLA    pushax                    00234F RLA    
+pushwysp                  002367 RLA    shlax7                    0021C6 RLA    
+shrax7                    002381 RLA    sp                        000012 RLZ    
+sreg                      000014 RLZ    staspidx                  00238A RLA    
+stax0sp                   0023A0 RLA    staxysp                   0023A2 RLA    
+subysp                    0023AB RLA    tmp1                      000022 RLZ    
+tosicmp                   00222C RLA    tosicmp0                  00222A RLA    
+tosmula0                  0022ED RLA    tosudiva0                 0023B8 RLA    
+tosumoda0                 002407 RLA    tosumula0                 0022ED RLA    
+udiv16                    0023C9 RLA    zerobss                   002418 RLA    
 
 
 
@@ -166,31 +166,31 @@ _bios_gotoxy              0020A7 RLA    _bdos_rewind_dir          0020C3 RLA
 _bdos_next_entry          0020C6 RLA    _bdos_find_file           0020C9 RLA    
 _bdos_read_record         0020CC RLA    _bdos_delete_file         0020CF RLA    
 _bdos_create_file         0020D2 RLA    _bdos_write_record        0020D5 RLA    
-_bdos_rename_file         0020DB RLA    _bios_putstr              0020E4 RLA    
-_bios_clear_eol           002111 RLA    _bios_clrscr              002170 RLA    
-addeq0sp                  0021A1 RLA    addysp                    0021B3 RLA    
-shlax7                    0021C0 RLA    bnega                     0021CE RLA    
-donelib                   0021D8 RLA    decax1                    0021E4 RLA    
-decaxy                    0021EB RLA    decsp1                    0021F4 RLA    
-decsp2                    0021FD RLA    decsp3                    00220A RLA    
-decsp5                    002217 RLA    tosicmp0                  002224 RLA    
-tosicmp                   002226 RLA    incax1                    002252 RLA    
-incax2                    002259 RLA    incax3                    002260 RLA    
-incaxy                    002267 RLA    incsp1                    002270 RLA    
-incsp2                    00227F RLA    incsp3                    00228D RLA    
-incsp4                    002292 RLA    incsp5                    002297 RLA    
-incsp6                    00229C RLA    incsp7                    0022A1 RLA    
-ldax0sp                   0022A6 RLA    ldaxysp                   0022A8 RLA    
-leaa0sp                   0022AF RLA    leaaxsp                   0022B1 RLA    
-boolne                    0022BB RLA    tosmula0                  0022E7 RLA    
-tosumula0                 0022E7 RLA    popptr1                   002321 RLA    
-pusha                     002333 RLA    pusha0                    002347 RLA    
-pushax                    002349 RLA    pushwysp                  002361 RLA    
-shrax7                    00237B RLA    staspidx                  002384 RLA    
-stax0sp                   00239A RLA    staxysp                   00239C RLA    
-subysp                    0023A5 RLA    tosudiva0                 0023B2 RLA    
-udiv16                    0023C3 RLA    tosumoda0                 002401 RLA    
-zerobss                   002412 RLA    __BSS_RUN__               0025B0 RLA    
+_bdos_rename_file         0020DB RLA    _bios_putstr              0020EA RLA    
+_bios_clear_eol           002117 RLA    _bios_clrscr              002176 RLA    
+addeq0sp                  0021A7 RLA    addysp                    0021B9 RLA    
+shlax7                    0021C6 RLA    bnega                     0021D4 RLA    
+donelib                   0021DE RLA    decax1                    0021EA RLA    
+decaxy                    0021F1 RLA    decsp1                    0021FA RLA    
+decsp2                    002203 RLA    decsp3                    002210 RLA    
+decsp5                    00221D RLA    tosicmp0                  00222A RLA    
+tosicmp                   00222C RLA    incax1                    002258 RLA    
+incax2                    00225F RLA    incax3                    002266 RLA    
+incaxy                    00226D RLA    incsp1                    002276 RLA    
+incsp2                    002285 RLA    incsp3                    002293 RLA    
+incsp4                    002298 RLA    incsp5                    00229D RLA    
+incsp6                    0022A2 RLA    incsp7                    0022A7 RLA    
+ldax0sp                   0022AC RLA    ldaxysp                   0022AE RLA    
+leaa0sp                   0022B5 RLA    leaaxsp                   0022B7 RLA    
+boolne                    0022C1 RLA    tosmula0                  0022ED RLA    
+tosumula0                 0022ED RLA    popptr1                   002327 RLA    
+pusha                     002339 RLA    pusha0                    00234D RLA    
+pushax                    00234F RLA    pushwysp                  002367 RLA    
+shrax7                    002381 RLA    staspidx                  00238A RLA    
+stax0sp                   0023A0 RLA    staxysp                   0023A2 RLA    
+subysp                    0023AB RLA    tosudiva0                 0023B8 RLA    
+udiv16                    0023C9 RLA    tosumoda0                 002407 RLA    
+zerobss                   002418 RLA    __BSS_RUN__               0025B6 RLA    
 __BSS_SIZE__              003F4B REA    __STACKSTART__            008000 REA    
 
 
