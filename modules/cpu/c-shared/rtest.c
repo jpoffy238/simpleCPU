@@ -198,6 +198,8 @@ static const char *run_files(void) {
 /* The Pico firmware's millisecond counter (see firmware/main.c): reading the
  * first byte latches all four. */
 #define TICKS ((volatile unsigned char *) 0x9010)
+/* Disk commands the firmware has had to send again, 16 bits. */
+#define LINK_RETRIES (*(volatile unsigned int *) 0x9014)
 /* The disk controller's drive select register, to reselect the same drive. */
 #define FD_DRIVE (*(volatile unsigned char *) 0x9006)
 
@@ -339,6 +341,9 @@ static const char *run_speed(void) {
 	bios_putstr("bytes/sec       max   average total bytes\n");
 	report("write ", &writes);
 	report("read  ", &reads);
+	bios_putstr("link retries");
+	put_column(LINK_RETRIES);
+	bios_putstr(" (since reset)\n");
 	if (writes.bytes != SPEED_CHUNK * 128UL * SPEED_CHUNKS || reads.bytes != writes.bytes) {
 		return "speed test stopped early (disk full?)";
 	}
